@@ -482,10 +482,12 @@ function layout(){
     cluster(W*(mob ? .3 : .2), H*.2, u*(mob ? .16 : .13)),
     cluster(W*(mob ? .78 : .85), H*(mob ? .36 : .4), u*(mob ? .12 : .11)),
   ];
-  shoreY = H - u*(mob ? .16 : .13);
-  const shore = [], n = Math.ceil(W / (u*.16)) + 2;
-  for (let i = 0; i < n; i++){ const t = i/(n-1); shore.push(C(-u*.08 + t*(W + u*.16), shoreY + Math.sin(t*9.4)*u*.025, u*(.1 + .05*((i*7)%3)))); }
+  shoreY = H - u*(mob ? .07 : .06);
+  const shore = [], n = Math.ceil(W / (u*.13)) + 2;
+  for (let i = 0; i < n; i++){ const t = i/(n-1); shore.push(C(-u*.06 + t*(W + u*.12), shoreY + Math.sin(t*9.4)*u*.015, u*(.075 + .03*((i*7)%3)))); }
   groups.push(shore);
+  /* centre the title block in the open blue sky between the nav and the cloud shore */
+  const tEl = hero.querySelector('.t'); if (tEl) tEl.style.padding = `64px var(--pad) ${Math.round(u*(mob ? .2 : .19))}px`;
 }
 layout(); addEventListener('resize', layout);
 
