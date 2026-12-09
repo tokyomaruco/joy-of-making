@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C — Kinetic Type</title>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffd400;--ink:#1f3cff}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Anybody,system-ui,sans-serif;cursor:none;transition:background .5s,color .5s;touch-action:manipulation}
+.t{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 5vw;user-select:none}
+.line{display:block;white-space:nowrap;font-size:clamp(60px,15vw,260px);line-height:.86;letter-spacing:-.02em}
+.ch{display:inline-block;font-variation-settings:"wght" 300,"wdth" 70;will-change:transform}
+.top,.meta{position:fixed;left:5vw;right:5vw;font-weight:600;pointer-events:none}
+.top{top:24px;font-size:16px;font-weight:800;letter-spacing:.02em}
+.meta{bottom:28px;display:flex;justify-content:space-between;gap:16px;font-size:14px;flex-wrap:wrap}
+#cur{position:fixed;left:0;top:0;width:110px;height:110px;margin:-55px 0 0 -55px;pointer-events:none;mix-blend-mode:difference;transition:transform .08s linear}
+#cur svg{width:100%;height:100%;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (hover:none){#cur{display:none}}
+@media (prefers-reduced-motion:reduce){#cur svg{animation:none}}
+</style>
+</head><body>
+<div class="top">D.</div>
+<div class="t" id="t"><span class="line">The Joy</span><span class="line">of</span><span class="line">Making</span></div>
+<div class="meta"><span>UI/UX Designer</span><span>Hover the letters · Click to remix</span></div>
+<div id="cur"><svg viewBox="0 0 120 120"><defs><path id="p" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+<circle cx="60" cy="60" r="10" fill="#fff"/><text fill="#fff" font-family="Anybody" font-weight="800" font-size="13" letter-spacing="3"><textPath href="#p">MAKE · PLAY · MAKE · PLAY · </textPath></text></svg></div>
+<script>
+{
+const THEMES = [['#ffd400','#1f3cff'],['#1f3cff','#ffd400'],['#ff5a1f','#ffffff'],['#ff3d8b','#111111'],['#111111','#ff3d8b']];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement, cur = document.getElementById('cur');
+const chars = [];
+for (const line of document.querySelectorAll('.line')){
+  const txt = line.textContent; line.textContent = '';
+  for (const ch of txt){
+    const s = document.createElement('span'); s.className = 'ch';
+    s.textContent = ch === ' ' ? ' ' : ch;
+    line.appendChild(s);
+    chars.push({el:s, w:300, d:70, x:0, y:0, r:0, vx:0, vy:0, vr:0});
+  }
+}
+let mx = -9999, my = -9999, ti = 0;
+addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; cur.style.left = mx+'px'; cur.style.top = my+'px'; });
+addEventListener('pointerleave', () => { mx = my = -9999; });
+addEventListener('pointerdown', () => {
+  ti = (ti+1) % THEMES.length;
+  root.style.setProperty('--bg', THEMES[ti][0]); root.style.setProperty('--ink', THEMES[ti][1]);
+  if (!reduce) for (const c of chars){ c.vx += (Math.random()-.5)*70; c.vy += (Math.random()-.5)*70; c.vr += (Math.random()-.5)*60; }
+  cur.style.transform = 'scale(.8)'; setTimeout(() => cur.style.transform = '', 120);
+});
+function frame(t){
+  for (const c of chars){
+    const b = c.el.getBoundingClientRect();
+    const d = Math.hypot(b.left + b.width/2 - mx, b.top + b.height/2 - my);
+    const k = Math.max(0, 1 - d/320);
+    const wave = reduce ? 0 : (Math.sin(t/900 + b.left/140) + 1)/2 * .25;
+    const tw = 300 + (k*.9 + wave)*600, td = 70 + k*70;
+    c.w += (tw - c.w)*.15; c.d += (td - c.d)*.15;
+    c.vx += -c.x*.08; c.vy += -c.y*.08 - k*1.2; c.vr += -c.r*.08;
+    c.vx *= .82; c.vy *= .82; c.vr *= .82;
+    c.x += c.vx; c.y += c.vy; c.r += c.vr;
+    c.el.style.fontVariationSettings = `"wght" ${c.w.toFixed(0)},"wdth" ${c.d.toFixed(1)}`;
+    c.el.style.transform = `translate(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px) rotate(${c.r.toFixed(1)}deg)`;
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body></html>

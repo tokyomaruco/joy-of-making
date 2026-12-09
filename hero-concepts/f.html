@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F — Liquid Color</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f4f1ea;font-family:Unbounded,system-ui,sans-serif;cursor:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.t{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;color:#fff;mix-blend-mode:difference;pointer-events:none}
+h1{margin:0;font-size:clamp(46px,9.6vw,170px);line-height:.95;font-weight:900;letter-spacing:-.03em}
+h1 span{display:block}
+.sub{margin:clamp(16px,3vh,30px) 0 0;font-size:clamp(16px,1.8vw,28px);font-weight:400}
+.top{position:fixed;left:6vw;top:22px;font-weight:900;font-size:24px;color:#fff;mix-blend-mode:difference}
+.meta{position:fixed;left:6vw;right:6vw;bottom:24px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#fff;mix-blend-mode:difference;flex-wrap:wrap;pointer-events:none}
+@media (hover:none){html,body{cursor:auto}}
+</style>
+</head><body>
+<canvas id="c"></canvas>
+<div class="top">D.</div>
+<div class="t"><h1><span>The Joy</span><span>of Making</span></h1><p class="sub">I follow my curiosity and see what I can make.</p></div>
+<div class="meta"><span>UI/UX Designer</span><span>Move to stir · Click to drop color</span></div>
+<script>
+{
+const cv = document.getElementById('c'), gl = cv.getContext('webgl', {antialias:false, premultipliedAlpha:false});
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MAX = 16;
+const COLORS = ['#1f3cff','#ff4f8e','#ffbf1f','#ff7a1f','#1fd1a0','#a58bff','#ff3b4f','#1f3cff'];
+const hex = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16) / 255);
+const vs = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+const fs = `precision highp float;
+uniform vec2 uRes; uniform vec3 uB[${MAX}]; uniform vec3 uC[${MAX}]; uniform int uN; uniform float uT;
+void main(){
+  vec2 uv = gl_FragCoord.xy / uRes.y;
+  float f = 0.; vec3 col = vec3(0.); float wsum = 0.;
+  for (int i = 0; i < ${MAX}; i++){
+    if (i >= uN) break;
+    vec2 d = uv - uB[i].xy; float r = uB[i].z;
+    float v = r*r / (dot(d,d) + 1e-4);
+    f += v; col += uC[i] * v * v; wsum += v * v;
+  }
+  col /= max(wsum, 1e-4);
+  float edge = smoothstep(.95, 1.05, f);
+  float shade = clamp(1. - .12 / max(f - .6, .12), 0., 1.);
+  vec3 lit = col * (.82 + .25 * shade) + vec3(.18) * pow(clamp(f - 1.4, 0., 1.), 2.) * .6;
+  float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233)) + uT) * 43758.5453) * .04;
+  vec3 bg = vec3(.957,.945,.918);
+  gl_FragColor = vec4(mix(bg, lit, edge) - grain, 1.);
+}`;
+const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+const U = n => gl.getUniformLocation(pr, n);
+let W = 1, H = 1, dpr = 1;
+function size(){ dpr = Math.min(devicePixelRatio, 1.5); W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; gl.viewport(0, 0, cv.width, cv.height); }
+size(); addEventListener('resize', size);
+const asp = () => W / H;
+const balls = [];
+function add(x, y, r, col, burst){ balls.push({x, y, r, c:hex(col), vx:burst ? (Math.random()-.5)*.02 : 0, vy:burst ? (Math.random()-.5)*.02 : 0, ph:Math.random()*6, sp:.15 + Math.random()*.25, hx:x, hy:y}); if (balls.length > MAX - 1) balls.splice(0, 1); }
+const N = innerWidth < 700 ? 6 : 8;
+for (let i = 0; i < N; i++) add(Math.random()*asp(), Math.random(), .09 + Math.random()*.08, COLORS[i % COLORS.length], false);
+const m = {x:-9, y:-9, tx:-9, ty:-9, on:false};
+addEventListener('pointermove', e => { m.tx = e.clientX / H; m.ty = 1 - e.clientY / H; if (!m.on){ m.x = m.tx; m.y = m.ty; m.on = true; } });
+addEventListener('pointerleave', () => { m.on = false; });
+let ci = 0;
+addEventListener('pointerdown', e => add(e.clientX / H, 1 - e.clientY / H, .07 + Math.random()*.05, COLORS[(ci++) % COLORS.length], true));
+const B = new Float32Array(MAX*3), C = new Float32Array(MAX*3), curC = hex('#141414');
+function frame(t){
+  t /= 1000;
+  m.x += (m.tx - m.x) * .12; m.y += (m.ty - m.y) * .12;
+  balls.forEach((b, i) => {
+    const hx = b.hx + (reduce ? 0 : Math.sin(t*b.sp + b.ph) * .12), hy = b.hy + (reduce ? 0 : Math.cos(t*b.sp*1.3 + b.ph) * .1);
+    b.vx += (hx - b.x) * .002; b.vy += (hy - b.y) * .002;
+    if (m.on){ const dx = b.x - m.x, dy = b.y - m.y, d = Math.hypot(dx, dy); if (d < .25){ const f = (.25 - d) * .006; b.vx += dx/(d||1)*f; b.vy += dy/(d||1)*f; } }
+    b.vx *= .94; b.vy *= .94; b.x += b.vx; b.y += b.vy;
+    B.set([b.x, b.y, b.r], i*3); C.set(b.c, i*3);
+  });
+  let n = balls.length;
+  if (m.on){ B.set([m.x, m.y, .05], n*3); C.set(curC, n*3); n++; }
+  gl.uniform2f(U('uRes'), cv.width / dpr * dpr, cv.height); gl.uniform2f(U('uRes'), cv.width, cv.height);
+  gl.uniform3fv(U('uB'), B); gl.uniform3fv(U('uC'), C); gl.uniform1i(U('uN'), n); gl.uniform1f(U('uT'), t % 10);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body></html>

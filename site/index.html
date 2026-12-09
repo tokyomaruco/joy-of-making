@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en" data-font="unbounded"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D. — The Joy of Making</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Unbounded:wght@400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful, confident studio · IDEA a toy-maker's showroom, one room per colour
+   PICTURE puffy 3D Joy Shapes in the hero, giant type everywhere else
+   COLOUR blue #1f3cff hero → yellow / orange / pink chapters → black reel → white about → blue contact
+   TYPE Unbounded + Noto Sans JP · LAYOUT full-bleed colour rooms, pinned sideways galleries */
+:root{--bg:#1f3cff;--ink:#fff;--pad:max(5vw,20px);--fd:Unbounded,"Noto Sans JP",sans-serif;--ft:Unbounded,"Noto Sans JP",sans-serif;--fs:.74;--fx:100%}
+h1,h2,h3,.nav b,.ends,.facts dd,.mail,.mani p,.lang button,.dbar button,.dnextc b{font-family:var(--fd);font-synthesis:none}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+html.lenis,html.lenis body{height:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ft);overflow-x:clip;cursor:none}
+a{color:inherit}
+[lang-ja]{display:none}
+html[lang=ja] [lang-ja]{display:revert}html[lang=ja] [lang-en]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (hover:none){body{cursor:auto}#cur{display:none}}
+</style>
+</head><body>
+
+<style>
+#cur{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#fff;mix-blend-mode:difference;z-index:100;pointer-events:none;display:grid;place-items:center;transition:width .3s,height .3s,margin .3s}
+#cur span{font:800 13px/1 var(--fd);color:#000;opacity:0;transition:opacity .2s}
+#cur.view{width:96px;height:96px;margin:-48px 0 0 -48px}#cur.view span{opacity:1}
+#cur.link{width:56px;height:56px;margin:-28px 0 0 -28px}
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px var(--pad);mix-blend-mode:difference;color:#fff}
+.nav b{font-weight:900;font-size:24px;line-height:1;letter-spacing:0}
+.nav nav{display:flex;gap:clamp(12px,2.4vw,32px);align-items:center;font-weight:700;font-size:15px}
+.nav nav a{text-decoration:none;cursor:none}
+.lang{display:flex;border:2px solid #fff;border-radius:20px;overflow:hidden}
+.lang button{font:800 13px/1 var(--fd);height:32px;padding:0 12px;border:0;background:transparent;color:#fff;cursor:none}
+.lang button[aria-pressed=true]{background:#fff;color:#000}
+@media(max-width:700px){.nav nav a{display:none}}
+</style>
+<div id="cur"><span>View</span></div>
+
+<header class="nav">
+  <b>D.</b>
+  <nav>
+    <a href="#works">Works</a><a href="#reel">Reel</a><a href="about.html">About</a><a href="#contact">Contact</a>
+    <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ja">JA</button></div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<style>
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden}
+#bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;transition:opacity .8s ease}
+#bg3d.back{z-index:0;opacity:.4}
+section,#chapters{position:relative;z-index:1}
+.hero .t{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);z-index:1;pointer-events:none}
+.hero h1{margin:0;font-size:calc(clamp(56px,13vw,230px)*var(--fs));line-height:.88;font-weight:900;font-stretch:var(--fx);letter-spacing:-.03em}
+.hero h1 span{display:block}
+.hero .sub{margin:clamp(18px,3vh,32px) 0 0;font-family:var(--fd);font-weight:400;font-size:clamp(17px,1.9vw,30px);line-height:1.35;letter-spacing:-.01em;max-width:44ch;text-wrap:balance}
+.hero .meta{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;z-index:3;flex-wrap:wrap;pointer-events:none}
+</style>
+<section class="hero" id="top" data-bg="#1f3cff" data-ink="#ffffff">
+  <div class="t"><h1><span>The Joy</span><span>of Making</span></h1><p class="sub">I follow my curiosity and see what I can make.</p></div>
+  <div class="meta"><span lang-en>UI/UX Designer</span><span lang-ja>UI/UXデザイナー</span><span>Scroll ↓</span></div>
+</section>
+
+<!-- MANIFESTO -->
+<style>
+.mani{min-height:120vh;display:flex;align-items:center;padding:20vh var(--pad)}
+.mani p{margin:0;max-width:1240px;font-size:clamp(32px,5.2vw,84px);line-height:1.08;font-weight:800;font-stretch:105%;letter-spacing:-.02em;text-wrap:balance}
+.mani p[lang-ja]{font-size:clamp(28px,4.4vw,68px);line-height:1.35;font-weight:900}
+.w{opacity:.14;transition:opacity .2s}
+</style>
+<section class="mani" data-bg="#ffffff" data-ink="#1f3cff">
+  <p lang-en class="split">I make things for screens — insurance apps, smart eyewear, games and brands. The tools keep changing. The joy of making never does.</p>
+  <p lang-ja class="split" data-chars>画面の中で、ものをつくっています。保険アプリ、スマートアイウェア、ゲーム、ブランド。道具は変わり続けても、つくる喜びは変わりません。</p>
+</section>
+
+<!-- WORKS -->
+<style>
+.chap{position:relative}
+.pin{height:100vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,44px);overflow:hidden}
+.chead{padding:0 var(--pad);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.chead h2{margin:0;font-size:calc(clamp(48px,9vw,150px)*var(--fs));line-height:.9;font-weight:900;font-stretch:var(--fx);letter-spacing:-.03em}
+.chead p{margin:0;max-width:380px;font-size:17px;font-weight:500}
+.track{display:flex;gap:clamp(16px,2vw,32px);padding:0 var(--pad);width:max-content;will-change:transform}
+.card{width:clamp(280px,36vw,560px);flex:none;text-decoration:none;cursor:none}
+.img{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:var(--tint);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.img{background:var(--ib,var(--tint))}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:var(--fit,cover);padding:var(--ip,0);display:block;transition:scale .7s cubic-bezier(.2,.8,.2,1)}
+.card:hover .img{transform:translateY(-8px) rotate(-1deg)}.card:hover .img img{scale:1.05}
+.card h3{margin:16px 0 4px;font-size:clamp(22px,2vw,30px);line-height:1.15;font-weight:800}
+.card small{font-size:14px;font-weight:500;opacity:.8}
+.ends{width:clamp(200px,22vw,320px);flex:none;display:flex;align-items:center;font-size:clamp(28px,3vw,44px);font-weight:900;font-stretch:120%;line-height:1}
+.intro{min-height:70vh;display:flex;flex-direction:column;justify-content:flex-end;padding:20vh var(--pad) 8vh}
+.intro h2{margin:0;font-size:calc(clamp(64px,15vw,260px)*var(--fs));line-height:.86;font-weight:900;font-stretch:var(--fx);letter-spacing:-.04em}
+.intro p{margin:20px 0 0;font-size:17px;font-weight:600;max-width:520px}
+@media(max-width:899px){
+  .pin{height:auto;padding:12vh 0 8vh}
+  .track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
+  .card{scroll-snap-align:start}.ends{display:none}
+}
+</style>
+<section id="works" class="intro" data-bg="#ffbf1f" data-ink="#1f3cff">
+  <h2>Works</h2>
+  <p lang-en>Selected work across products, services and brands — three rooms, one joy.</p>
+  <p lang-ja>プロダクト、サービス、ブランド。3つの部屋で、選りすぐりの作品を。</p>
+</section>
+<div id="chapters"></div>
+
+<!-- REEL -->
+<style>
+.reel{padding:16vh var(--pad)}
+.reel h2{margin:0 0 28px;font-size:calc(clamp(48px,9vw,150px)*var(--fs));line-height:.9;font-weight:900;font-stretch:var(--fx);letter-spacing:-.03em}
+.screen{position:relative;max-width:1400px;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 20% 10%,#ff4f8e66,transparent 50%),radial-gradient(100% 90% at 90% 90%,#1f3cffaa,transparent 55%),#222;display:grid;place-items:center;cursor:none}
+.play{width:clamp(80px,9vw,128px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 20px 60px #0008}
+.play::after{content:"";border-left:28px solid #141414;border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
+.screen p{position:absolute;left:24px;bottom:20px;margin:0;font-weight:600;font-size:15px;opacity:.85}
+</style>
+<section id="reel" class="reel" data-bg="#141414" data-ink="#ffffff">
+  <h2>Reel</h2>
+  <div class="screen" data-cur="view">
+    <div class="play"></div>
+    <p lang-en>AI-made film — coming soon</p><p lang-ja>AIでつくった映像 — 近日公開</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<style>
+.about{padding:18vh var(--pad);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start;max-width:1500px}
+.about h2{margin:0;font-size:clamp(40px,5.6vw,92px);line-height:1;font-weight:900;font-stretch:115%;letter-spacing:-.02em;text-wrap:balance}
+.about h2[lang-ja]{font-size:clamp(34px,4.6vw,72px);line-height:1.2}
+.about .body{font-size:17px;font-weight:500;max-width:60ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:40px}
+.facts dt{font-size:13px;font-weight:700;opacity:.6}.facts dd{margin:4px 0 0;font-size:20px;font-weight:800;font-stretch:110%;line-height:1.25}
+.big{font-size:clamp(56px,6vw,96px)!important;line-height:.9!important;color:#ff4f8e}
+.more{display:inline-flex;align-items:center;gap:10px;margin-top:36px;height:56px;padding:0 28px;border-radius:28px;background:#141414;color:#fff;text-decoration:none;font:700 16px/1 var(--fd);cursor:none;transition:transform .3s}
+.more:hover{transform:translateY(-3px) rotate(-1deg)}
+.clients{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.clients span{border:2px solid currentColor;border-radius:999px;padding:8px 18px;font-weight:700;font-size:15px}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about" class="about" data-bg="#ffffff" data-ink="#141414">
+  <div>
+    <h2 lang-en>A designer who still gets excited about making.</h2>
+    <h2 lang-ja>つくることに、今もワクワクしているデザイナー。</h2>
+  </div>
+  <div>
+    <p class="body" lang-en>UI/UX designer working across insurance, eyewear, games and media — from design systems to brand identities, from first sketch to shipped product.</p>
+    <p class="body" lang-ja>UI/UXデザイナー。保険、アイウェア、ゲーム、メディアの領域で、デザインシステムからブランドアイデンティティまで、最初のスケッチからリリースまでを手がけています。</p>
+    <dl class="facts">
+      <div><dt>Languages</dt><dd>日本語<br>한국어<br>English</dd></div>
+      <div><dt>Focus</dt><dd>UI/UX<br>Design Systems</dd></div>
+      <div><dt>Also</dt><dd>Brand<br>Prototyping</dd></div>
+    </dl>
+    <a class="more" href="about.html" data-cur="link"><span lang-en>More about me</span><span lang-ja>もっと詳しく</span> →</a>
+  </div>
+  <div class="clients"><span>Tokio Marine &amp; Nichido</span><span>JINS</span><span>NHN</span><span>Hangame</span><span>comico</span></div>
+</section>
+
+<!-- CONTACT -->
+<style>
+.contact{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:18vh var(--pad) 32px}
+.contact h2{margin:0;font-size:calc(clamp(52px,11vw,200px)*var(--fs));line-height:.92;font-weight:900;font-stretch:var(--fx);letter-spacing:-.03em;text-wrap:balance}
+.contact h2[lang-ja]{font-size:clamp(40px,7.5vw,130px);line-height:1.1}
+.mail{display:inline-block;margin-top:40px;font-size:clamp(22px,2.6vw,40px);font-weight:800;border-bottom:3px solid;text-decoration:none;cursor:none}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:600;margin-top:12vh}
+.foot a{text-decoration:none;cursor:none}
+</style>
+<section id="contact" class="contact" data-bg="#1f3cff" data-ink="#ffffff">
+  <div>
+    <h2 lang-en>Let's make something joyful.</h2>
+    <h2 lang-ja>一緒に、楽しいものを<br>つくりましょう。</h2>
+    <a class="mail" href="#contact" data-cur="link">your@email.here →</a>
+  </div>
+  <div class="foot"><span>© 2026 D.</span><span><a href="#top" data-cur="link">Back to top ↑</a></span></div>
+</section>
+
+<!-- PROJECT DETAIL -->
+<style>
+.detail{position:fixed;inset:0;z-index:80;overflow-y:auto;overscroll-behavior:contain;background:var(--dbg);color:var(--dink);clip-path:circle(0 at var(--cx,50%) var(--cy,50%));visibility:hidden;transition:clip-path .75s cubic-bezier(.7,0,.2,1),visibility 0s .75s}
+.detail.open{clip-path:circle(150vmax at var(--cx,50%) var(--cy,50%));visibility:visible;transition:clip-path .8s cubic-bezier(.7,0,.2,1),visibility 0s}
+.dbar{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px var(--pad);background:var(--dbg)}
+.dbar>span{font-weight:700;font-size:15px;opacity:.75}
+.dbar button{height:44px;padding:0 20px;border-radius:22px;border:2px solid currentColor;background:transparent;color:inherit;font-weight:800;font-size:15px;cursor:none}
+.dbar button:hover,.dbar button:focus-visible{background:var(--dink);color:var(--dbg);outline:none}
+.dhead{padding:5vh var(--pad) 6vh;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,88px);align-items:end}
+.dyear{margin:0 0 14px;font-weight:800;font-size:18px}
+.dhead h2{margin:0;font-size:calc(clamp(40px,6.6vw,112px)*var(--fs));line-height:1.04;font-weight:900;letter-spacing:-.02em;text-wrap:balance;word-break:auto-phrase;overflow-wrap:break-word}
+.dtype{margin:16px 0 0;font-size:18px;font-weight:600;opacity:.85}
+.ddesc{margin:0 0 28px;font-size:17px;line-height:1.75;max-width:62ch}
+.dmeta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin:0;padding-top:22px;border-top:2px solid currentColor}
+.dmeta dt{font-size:13px;font-weight:700;opacity:.65}.dmeta dd{margin:4px 0 0;font-size:16px;font-weight:700;line-height:1.45}
+.dgal{padding:0 var(--pad) 12vh;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:clamp(14px,2vw,28px)}
+.dgal figure{margin:0;border-radius:28px;overflow:hidden;background:var(--ib);display:grid;place-items:center;min-height:240px}
+.dgal figure.wide{grid-column:1/-1}
+.dgal figure.pad{padding:clamp(20px,4vw,64px)}
+.dgal img{display:block;max-width:100%;max-height:86vh;width:auto;height:auto}
+.dgal figure:not(.pad) img{width:100%;max-height:none}
+.dnextc{display:block;padding:9vh var(--pad) 12vh;border-top:2px solid currentColor;text-decoration:none;cursor:none}
+.dnextc small{font-size:15px;font-weight:700;opacity:.75}
+.dnextc b{display:block;margin-top:10px;word-break:auto-phrase;font-size:calc(clamp(36px,6vw,100px)*var(--fs));line-height:1.05;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+.dnextc:hover b{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:8px}
+@media(max-width:800px){.dhead{grid-template-columns:minmax(0,1fr)}.dgal{grid-template-columns:minmax(0,1fr)}.dgal figure{grid-column:auto!important}}
+</style>
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dtitle" data-lenis-prevent inert>
+  <div class="dbar">
+    <button type="button" id="dclose" data-cur="link">✕ <span lang-en>Close</span><span lang-ja>閉じる</span></button>
+    <span id="dch"></span>
+    <button type="button" id="dnext" data-cur="link"><span lang-en>Next</span><span lang-ja>次へ</span> →</button>
+  </div>
+  <div id="dbody"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+/* ---- works data (titles from the Figma portfolio; images come later) ---- */
+const AR = new Proxy({}, {get: (_, k) => 1.51});
+/* works — text from the Figma portfolio (JA) with English versions; imgs: [file, panel colour, pad?] */
+const CH = [
+  {id:'uiux', bg:'#ffbf1f', ink:'#1f3cff', tint:'#ffd35c', title:'UI/UX', en:'Products and services people use every day — insurance, health, smart eyewear.', ja:'毎日使われるプロダクトとサービス。保険、ヘルスケア、スマートアイウェア。', items:[
+    {id:'oneai', t:'東京海上日動 One-AI', year:'2025', type:'In-house AI chat service', card:['oneai-cover','cover'],
+     role:{en:'UI/UX design, components, logo', ja:'UI/UXデザイン・コンポーネント・ロゴ'}, tools:'Figma, Photoshop, Illustrator',
+     desc:{en:"Led the overall design for Tokio Marine's in-house AI chat service, from the design components to the logo. Working in agile sprints, I wireframed new features as they arrived, worked closely with the product owner, UX designers and engineers, and folded in what we learned from pre-launch user interviews.",
+           ja:'東京海上の社内向けAIチャットサービスの導入に伴い、全体デザインを担当しました。デザインコンポーネントの作成やロゴデザインを手掛け、アジャイル開発のもと機能を追加しながらワイヤーフレームを作成。プロダクトオーナー、UXデザイナー、開発者と連携し、リリース前のユーザーインタビューで得た改善点も反映しました。'},
+     imgs:[['oneai-cover','#00000000'],['oneai-01','#00000000'],['oneai-02','#00000000']]},
+    {id:'autolp', t:'東京海上日動 自動車保険LP', year:'2024', type:'Landing page renewal', card:['autolp-cover','cover'],
+     role:{en:'Design, with owners, engineers and UX designers', ja:'オーナー・開発者・UXデザイナーと連携したデザイン'}, tools:'Sketch, Photoshop, Illustrator',
+     desc:{en:"Renewal of Tokio Marine's car insurance landing page. We mapped the problems as a team, I turned them into wireframes and iterated with the owner and UX designers. After user interviews and another round of fixes the new page launched, and applications went up.",
+           ja:'自動車保険LPのリニューアルプロジェクト。チーム内で課題を整理してワイヤーフレームを作成し、オーナーやUXデザイナーと連携しながら進行しました。ユーザーインタビューを経て改善を加えた後にリリースし、申請数の増加につながりました。'},
+     imgs:[['autolp-cover','#00000000'],['autolp-01','#00000000'],['autolp-02','#00000000']]},
+    {id:'choinori', t:'東京海上日動 ちょいのり保険', year:'2024', type:'LINE app UI', card:['choinori-cover','cover'],
+     role:{en:'UI design', ja:'UIデザイン'}, tools:'XD, Photoshop, Illustrator',
+     desc:{en:'Brought an application flow that used to live only on the web into LINE, so people can sign up in a few taps. Designed together with a team of three in-house and external designers.',
+           ja:'Webからしか申請できなかった機能を、LINEアプリから手軽に申し込めるようにしたプロジェクトです。外部・内部あわせて3名のデザイナーと協力して進めました。'},
+     imgs:[['choinori-cover','#00000000'],['choinori-01','#00000000'],['choinori-02','#00000000']]},
+    {id:'jinslab', t:'JINS MEME Lab Project', year:'2023', type:'Accessibility web app', card:['jinslab-cover','cover'],
+     role:{en:'UI/UX design (tutorial UI)', ja:'UI/UXデザイン（チュートリアルUI）'}, tools:'Figma, Photoshop, Illustrator',
+     desc:{en:"A product that lets people with limited mobility use a computer with JINS MEME smart glasses. I designed the web app's tutorial UI and turned the learning curve into something closer to a game, so people new to pointer control could pick it up with a smile. Shaped through many hearing sessions with the client.",
+           ja:'JINS MEMEを活用し、身体が不自由な方がパソコンを使えるように開発されたプロダクトで、WebアプリのチュートリアルUIを担当しました。マウス操作に不慣れな方でも楽しみながら習得できるよう、ゲーム感覚で操作を覚えられる仕組みを取り入れ、クライアントとのヒアリングを重ねて進行しました。'},
+     imgs:[['jinslab-cover','#00000000'],['jinslab-01','#00000000'],['jinslab-02','#00000000']]},
+    {id:'aibo', t:'JINS MEME × aibo', year:'2023', type:'Collaboration site', card:['aibo-cover','cover'],
+     role:{en:'Site design, screens (SP / PC / key visual)', ja:'サイトデザイン・画面構成（SP / PC / キービジュアル）'}, tools:'Figma, Photoshop',
+     desc:{en:"A collaboration site for Sony's aibo and JINS MEME. Wear the glasses, sit too long, and aibo nudges you. The site is built around that one delightful moment, and I designed the key visual too.",
+           ja:'SONYのaiboとJINS MEMEのコラボサイトを制作しました。メガネをかけて長時間座っていると、aiboからアラートが届く。そんな体験の紹介を中心に構成し、キービジュアルも担当しました。'},
+     imgs:[['aibo-cover','#00000000'],['aibo-01','#00000000'],['aibo-02','#00000000']]},
+    {id:'medical', t:'Medical Note App', year:'2022', type:'iOS app + design system', card:['medical-cover','cover'],
+     role:{en:'Sub-design, screens (iOS app)', ja:'サブデザイン・画面構成（iOSアプリ）'}, tools:'Figma, Notion',
+     desc:{en:"Joined Medical Note's app team as a side project: supporting UX improvements to the existing app, designing UI and building out its design system.",
+           ja:'副業でメディカルノートのアプリ開発に参加。既存アプリのUX改善をサポートしながらUIデザインを行い、デザインシステムの作成も担当しました。'},
+     imgs:[['medical-cover','#00000000'],['medical-01','#00000000'],['medical-02','#00000000']]}
+  ]},
+  {id:'web', bg:'#ff7a1f', ink:'#ffffff', tint:'#ff9549', title:'Web & Service', en:'Sites and services built for scale — recruiting, games, platforms.', ja:'スケールするWebとサービス。採用、ゲーム、プラットフォーム。', items:[
+    {id:'nhn', t:'NHN Recruit Site', year:'2021–2022', type:'Recruiting site renewal', card:['nhn-cover','cover'],
+     role:{en:'Renewal design (SP / PC), photo direction', ja:'リニューアルデザイン（SP / PC）・写真ディレクション'}, tools:'Sketch, Photoshop, Illustrator',
+     desc:{en:"Renewed NHN's recruiting site, moving it from a playful orange look to the feel of a tech company. Big photography sets the mood, benefits become animated infographics, and I directed the photo shoots myself, with a concept for each group company briefed to our in-house photographer.",
+           ja:'NHNリクルートサイトのリニューアル。オレンジのイメージが強かった従来から、IT企業らしい雰囲気へ。全体写真を大きく使い、福利厚生はインフォグラフィックと動きで見やすく表現しました。サイト内の写真は会社ごとにコンセプトを考え、社内フォトグラファーに指示して撮影を進行しました。'},
+     imgs:[['nhn-cover','#00000000'],['nhn-01','#00000000'],['nhn-02','#00000000']]},
+    {id:'atomico', t:'atomico', year:'2022', type:'English school LP', card:['atomico-cover','cover'],
+     role:{en:'Site design (SP / PC)', ja:'サイトデザイン（SP / PC）'}, tools:'Figma, Photoshop, Illustrator',
+     desc:{en:"A landing page for an English-language after-school program, designed to match the logo's bright, playful tone.",
+           ja:'英語の学童の案内LPを制作しました。ロゴのトンマナに合わせて、明るく楽しい世界観で作業しました。'},
+     imgs:[['atomico-cover','#00000000'],['atomico-01','#00000000'],['atomico-02','#00000000']]},
+    {id:'aws', t:'AWS GAME', year:'2020', type:'Game infrastructure LP', card:['aws-cover','cover'],
+     role:{en:'Site design (PC / SP)', ja:'サイトデザイン（PC / SP）'}, tools:'Sketch, Photoshop, Illustrator',
+     desc:{en:"A landing page introducing NHN Techorus' AWS infrastructure services for game studios.",
+           ja:'NHN テコラスによる、ゲームインフラAWSの紹介LPです。'},
+     imgs:[['aws-cover','#00000000'],['aws-01','#00000000'],['aws-02','#00000000']]},
+    {id:'hangame', t:'Hangame Renewal', year:'2019', type:'Game portal renewal (SP)', card:['hangame-cover','cover'],
+     role:{en:'Renewal design (SP, part of PC)', ja:'リニューアルデザイン（SP・一部PC）'}, tools:'Sketch, Photoshop, Illustrator',
+     desc:{en:'Renewed Hangame for a crowd of heavy users, so the goal was simple: make it easier without making it feel foreign. The PC site people squinted at on their phones became a real smartphone version, and users told us it was much easier to use.',
+           ja:'HANGAMEのリニューアル。ヘビーユーザーが多いため、違和感を与えずシンプルに使えることをゴールにしました。PCサイトをモバイルで閲覧していた状態からスマホ版へ刷新し、リニューアル後は「使いやすくなった」と大変好評をいただきました。'},
+     imgs:[['hangame-cover','#00000000'],['hangame-01','#00000000'],['hangame-02','#00000000']]},
+    {id:'comicolive', t:'comico LIVE', year:'2018', type:'Live quiz app', card:['comicolive-cover','cover'],
+     role:{en:'Overall design, screens (app)', ja:'全体デザイン・画面構成（アプリ）'}, tools:'Sketch, Photoshop, Illustrator',
+     desc:{en:"A live-streamed quiz app from NHN comico: play along, earn coins, read more manga. I set the design concept and built the UI around comico's bright personality.",
+           ja:'NHN comicoのライブ配信プロジェクト。クイズに参加するとコインがもらえ、漫画が読める企画のアプリです。comicoの明るいコンセプトを活かし、デザインコンセプトとUI全体を担当しました。'},
+     imgs:[['comicolive-cover','#00000000'],['comicolive-01','#00000000'],['comicolive-02','#00000000']]}
+  ]},
+  {id:'brand', bg:'#ff4f8e', ink:'#2a2140', tint:'#ff73a6', title:'Brand', en:'Identities, symbols and posters — the joyful side of making.', ja:'ロゴ、シンボル、ポスター。つくる楽しさがいちばん出る場所。', items:[
+    {id:'happyfuku', t:'HAPPY FUKU', year:'2021', type:'Campaign identity', card:['happyfuku-cover','cover'],
+     role:{en:'Branding, site design (SP / PC), packaging', ja:'全体ブランディング・サイトデザイン・パッケージ'}, tools:'Sketch, Photoshop, Illustrator',
+     desc:{en:'A year-end company event called HAPPY FUKU. The red daruma, a charm for a safe and happy home, became the logo: a small wish for good fortune in the middle of the pandemic. I designed everything, from the symbols, bag and box to the dorayaki, the scratch-card characters and the landing page.',
+           ja:'年末の社内イベント「HAPPY福」。年末年始の雰囲気を和風のイメージで表現しました。赤いだるまには家内安全の意味があり、コロナ禍の中で皆さんに福を届けたい気持ちを込めてロゴに。シンボルから箱、どら焼き、スクラッチカードのキャラクター、LPまで全体を担当しました。'},
+     imgs:[['happyfuku-cover','#00000000'],['happyfuku-01','#00000000'],['happyfuku-02','#00000000']]},
+    {id:'wefamily', t:'ウィ!ファミリー', year:'2019', type:'Event identity + characters', card:['wefamily-cover','cover'],
+     role:{en:'Branding and design', ja:'全体ブランディング＆デザイン'}, tools:'Photoshop, Illustrator',
+     desc:{en:"NHN's once-a-year family day, themed 'time travel'. Everything got a Showa-era twist: the logo, the characters and a whole shelf of retro signs and snack-style goods.",
+           ja:'年に一度のNHN社内ファミリーイベント。「タイムトラベル」をコンセプトに、昭和の雰囲気でキャラクターやロゴ、看板やお菓子風のグッズまで制作しました。'},
+     imgs:[['wefamily-cover','#00000000'],['wefamily-01','#00000000'],['wefamily-02','#00000000']]},
+    {id:'poster', t:'Poster Design', year:'', type:'Posters · Typography', card:['poster-cover','cover'],
+     role:{en:'Poster design', ja:'ポスターデザイン'}, tools:'Sketch, Photoshop, Illustrator',
+     desc:{en:'Posters for company events, including a Korean class and a referral campaign.',
+           ja:'社内で行うイベントのポスターを制作しました。'},
+     imgs:[['poster-cover','#00000000'],['poster-01','#00000000'],['poster-02','#00000000']]},
+    {id:'lastmtg', t:'LAST MTG 2019', year:'2019', type:'Event identity', card:['lastmtg-cover','cover'],
+     role:{en:'Concept and branding', ja:'全体コンセプト・ブランディング'}, tools:'Photoshop, Illustrator',
+     desc:{en:'The year-end NHN group meeting. I set the overall concept and built the logo by turning the English title into a set of geometric symbols.',
+           ja:'年末のNHNグループMTGイベントで、ロゴと全体コンセプトを担当。英語のタイトルをシンボル化してロゴをデザインしました。'},
+     imgs:[['lastmtg-cover','#00000000'],['lastmtg-01','#00000000'],['lastmtg-02','#00000000']]},
+    {id:'comicosym', t:'comico Symbol', year:'', type:'Global app symbol', card:['comicosym-cover','cover'],
+     role:{en:'Symbol design, SNS emoji', ja:'シンボルデザイン・SNS絵文字'}, tools:'Illustrator, Photoshop',
+     desc:{en:'With comico and the global POCKET COMICO launching, I designed a symbol that unifies the app worldwide while keeping its tone, plus a set of SNS emoji.',
+           ja:'comicoとグローバル版POCKET COMICOのリリースにあたり、世界中のcomicoアプリのシンボルを統一しつつトンマナを維持するシンボルを制作しました。SNS用の絵文字も担当しました。'},
+     imgs:[['comicosym-cover','#00000000'],['comicosym-01','#00000000'],['comicosym-02','#00000000']]}
+  ]}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('chapters').innerHTML = CH.map(c => `
+<section class="chap" id="${c.id}" data-bg="${c.bg}" data-ink="${c.ink}" style="--tint:${c.tint}">
+  <div class="pin">
+    <div class="chead"><h2>${esc(c.title)}</h2><p lang-en>${esc(c.en)}</p><p lang-ja>${esc(c.ja)}</p></div>
+    <div class="track">${c.items.map(w => { const [img, fit, ib, ip] = w.card; return `
+      <a class="card" href="#w-${w.id}" data-id="${w.id}" data-cur="view" style="--fit:${fit};${ib ? '--ib:' + ib + ';' : ''}${ip ? '--ip:' + ip : ''}">
+        <div class="img"><img src="photo/${img}.webp" alt="${esc(w.t)}" loading="lazy"></div><h3>${esc(w.t)}</h3><small>${w.year ? esc(w.year) + ' · ' : ''}${esc(w.type)}</small></a>`; }).join('')}
+      <div class="ends">More<br>soon →</div>
+    </div>
+  </div>
+</section>`).join('');
+
+/* ---- split text for the manifesto ---- */
+for (const p of document.querySelectorAll('.split')){
+  const parts = p.hasAttribute('data-chars') ? [...p.textContent] : p.textContent.split(/(\s+)/);
+  p.innerHTML = parts.map(w => /^\s+$/.test(w) ? w : `<span class="w">${esc(w)}</span>`).join('');
+}
+
+
+/* ---- project detail overlay ---- */
+const ALL = CH.flatMap(c => c.items.map(w => Object.assign({ch:c}, w)));
+const dEl = document.getElementById('detail'), dBody = document.getElementById('dbody');
+let dCur = null, dLastFocus = null;
+function renderDetail(w){
+  const i = ALL.indexOf(w), nx = ALL[(i + 1) % ALL.length];
+  dEl.style.setProperty('--dbg', w.ch.bg); dEl.style.setProperty('--dink', w.ch.ink);
+  document.getElementById('dch').textContent = w.ch.title;
+  dBody.innerHTML = `
+  <header class="dhead">
+    <div>${w.year ? `<p class="dyear">${esc(w.year)}</p>` : ''}<h2 id="dtitle">${esc(w.t)}</h2><p class="dtype">${esc(w.type)}</p></div>
+    <div>
+      <p class="ddesc" lang-en>${esc(w.desc.en)}</p><p class="ddesc" lang-ja>${esc(w.desc.ja)}</p>
+      <dl class="dmeta">
+        <div><dt><span lang-en>Role</span><span lang-ja>役割</span></dt><dd><span lang-en>${esc(w.role.en)}</span><span lang-ja>${esc(w.role.ja)}</span></dd></div>
+        <div><dt><span lang-en>Tools</span><span lang-ja>ツール</span></dt><dd>${esc(w.tools)}</dd></div>
+      </dl>
+    </div>
+  </header>
+  <div class="dgal">${w.imgs.map(([f, ib, pad], k) => `
+    <figure class="${k === 0 || (AR[f] || 1) >= 1.3 ? 'wide' : ''} ${pad ? 'pad' : ''}" style="--ib:${ib}"><img src="photo/${f}.webp" alt="${esc(w.t)} — ${k + 1}" ${k ? 'loading="lazy"' : ''}></figure>`).join('')}
+  </div>
+  <a class="dnextc" href="#w-${nx.id}" data-next="${nx.id}" data-cur="link"><small><span lang-en>Next project</span><span lang-ja>次のプロジェクト</span> →</small><b>${esc(nx.t)}</b></a>`;
+  dCur = w;
+}
+function openDetail(id, x, y){
+  const w = ALL.find(a => a.id === id); if (!w) return;
+  const wasOpen = dEl.classList.contains('open');
+  renderDetail(w);
+  dEl.scrollTop = 0;
+  if (!wasOpen){
+    dLastFocus = document.activeElement;
+    dEl.style.setProperty('--cx', (x ?? innerWidth/2) + 'px'); dEl.style.setProperty('--cy', (y ?? innerHeight/2) + 'px');
+    dEl.inert = false; dEl.classList.add('open');
+    window.__lenis && window.__lenis.stop();
+    document.documentElement.style.overflow = 'hidden';
+    window.__detailOpen = true;
+    setTimeout(() => document.getElementById('dclose').focus({preventScroll:true}), 50);
+  } else if (dBody.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    dBody.animate([{opacity:0, transform:'translateY(40px)'}, {opacity:1, transform:'none'}], {duration:500, easing:'cubic-bezier(.2,.8,.2,1)'});
+  }
+  history.replaceState(null, '', '#w-' + id);
+}
+function closeDetail(){
+  if (!dEl.classList.contains('open')) return;
+  dEl.classList.remove('open'); dEl.inert = true;
+  window.__lenis && window.__lenis.start();
+  document.documentElement.style.overflow = '';
+  window.__detailOpen = false;
+  history.replaceState(null, '', '#works');
+  dLastFocus && dLastFocus.focus && dLastFocus.focus({preventScroll:true});
+}
+document.addEventListener('click', e => {
+  const card = e.target.closest('.card[data-id]');
+  if (card){ e.preventDefault(); e.stopImmediatePropagation(); openDetail(card.dataset.id, e.clientX, e.clientY); return; }
+  const nx = e.target.closest('[data-next]');
+  if (nx){ e.preventDefault(); openDetail(nx.dataset.next); }
+}, true);
+document.getElementById('dclose').addEventListener('click', closeDetail);
+document.getElementById('dnext').addEventListener('click', () => { const i = ALL.indexOf(dCur); openDetail(ALL[(i + 1) % ALL.length].id); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+if (location.hash.startsWith('#w-')) setTimeout(() => openDetail(location.hash.slice(3)), 300);
+
+/* ---- language ---- */
+const langBtns = document.querySelectorAll('.lang button');
+function setLang(l){
+  document.documentElement.lang = l;
+  langBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  try { localStorage.setItem('lang', l); } catch(e){}
+  window.ScrollTrigger && ScrollTrigger.refresh();
+}
+langBtns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+let saved = 'en'; try { saved = localStorage.getItem('lang') || 'en'; } catch(e){}
+setLang(saved);
+
+/* ---- cursor ---- */
+const cur = document.getElementById('cur');
+let cx = innerWidth/2, cy = innerHeight/2, tx = cx, ty = cy;
+addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY;
+  const h = e.target.closest('[data-cur], a, button');
+  cur.classList.toggle('view', !!h && h.dataset.cur === 'view');
+  cur.classList.toggle('link', !!h && h.dataset.cur !== 'view');
+});
+(function loop(){ cx += (tx-cx)*.22; cy += (ty-cy)*.22; cur.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
+
+/* ---- scroll: smooth, colour rooms, pinned galleries, manifesto reveal ---- */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement.style, body = document.body;
+const paint = (bg, ink) => window.gsap ? gsap.to(body, {'--bg':bg, '--ink':ink, duration:.6, ease:'power2.out', overwrite:true}) : (body.style.setProperty('--bg', bg), body.style.setProperty('--ink', ink));
+
+if (window.gsap && window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  let lenis = null;
+  if (window.Lenis && !reduce){
+    lenis = new Lenis({lerp:.1}); window.__lenis = lenis;
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const el = document.querySelector(a.getAttribute('href')); if (!el) return;
+    e.preventDefault(); lenis ? lenis.scrollTo(el) : el.scrollIntoView({behavior:'smooth'});
+  }));
+  /* pins first, so later triggers measure with the pin spacing in place */
+  ScrollTrigger.matchMedia({'(min-width: 900px)': () => {
+    document.querySelectorAll('.chap').forEach(ch => {
+      const track = ch.querySelector('.track'), dist = () => Math.max(0, track.scrollWidth - innerWidth);
+      gsap.to(track, {x:() => -dist(), ease:'none',
+        scrollTrigger:{trigger:ch, start:'top top', end:() => '+=' + dist(), pin:ch.querySelector('.pin'), scrub:.6, invalidateOnRefresh:true}});
+    });
+  }});
+  document.querySelectorAll('[data-bg]').forEach(s => ScrollTrigger.create({
+    trigger:s, start:'top 55%', end:'bottom 55%',
+    onToggle: self => self.isActive && paint(s.dataset.bg, s.dataset.ink)
+  }));
+  document.querySelectorAll('.split').forEach(p => gsap.to(p.querySelectorAll('.w'), {
+    opacity:1, stagger:.05, ease:'none',
+    scrollTrigger:{trigger:p, start:'top 80%', end:'bottom 45%', scrub:true}
+  }));
+  gsap.from('.hero h1 span', {yPercent:110, opacity:0, duration:1.1, stagger:.12, ease:'expo.out', delay:.2});
+  gsap.from('.hero .sub', {y:24, opacity:0, duration:1, ease:'expo.out', delay:.55});
+} else {
+  document.querySelectorAll('.w').forEach(w => w.style.opacity = 1);
+}
+}
+</script>
+
+<!-- HERO MODE: Shapes (3D) / Liquid (shader) -->
+<style>
+#liq{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease}
+html[data-hero=liquid] #liq{opacity:1}
+html[data-hero=liquid] #liq.back{opacity:.35}
+html[data-hero=liquid] #bg3d{opacity:0!important;visibility:hidden}
+.hmode{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:6;transition:opacity .4s,translate .4s;display:flex;align-items:center;gap:10px;pointer-events:auto}
+.hmode small{font:600 13px/1 var(--fd);color:var(--ink);opacity:.8}
+.hmode .seg{display:flex;padding:4px;border-radius:26px;background:color-mix(in srgb,var(--ink) 14%,transparent);backdrop-filter:blur(8px)}
+.hmode button{height:40px;padding:0 18px;border:0;border-radius:20px;background:transparent;color:var(--ink);font:700 14px/1 var(--fd);cursor:none;display:flex;align-items:center;gap:8px;transition:background .3s,color .3s}
+.hmode button i{width:14px;height:14px;border-radius:50%;display:block}
+.hmode button[data-m=shapes] i{background:linear-gradient(135deg,#ffbf1f,#ff4f8e);border-radius:4px}
+.hmode button[data-m=liquid] i{background:radial-gradient(circle at 35% 35%,#ff4f8e,#1f3cff)}
+.hmode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hmode.off{opacity:0;translate:-50% 20px;pointer-events:none}
+.hmode button:focus-visible{outline:3px solid #ffbf1f;outline-offset:2px}
+@media(max-width:700px){.hmode{bottom:64px}.hmode small{display:none}}
+</style>
+<canvas id="liq"></canvas>
+<script>
+{
+const KEY = 'hero', root = document.documentElement;
+let mode = 'shapes'; try { mode = localStorage.getItem(KEY) || 'shapes'; } catch(e){}
+const THEME = {shapes:{bg:'#1f3cff', ink:'#ffffff'}, liquid:{bg:'#f4f1ea', ink:'#141414'}};
+const hero = document.querySelector('.hero');
+function setMode(m, user){
+  mode = m; root.dataset.hero = m; window.__hero = m;
+  hero.dataset.bg = THEME[m].bg; hero.dataset.ink = THEME[m].ink;
+  document.querySelectorAll('.hmode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
+  if (scrollY < innerHeight * .55){
+    if (window.gsap) gsap.to(document.body, {'--bg':THEME[m].bg, '--ink':THEME[m].ink, duration:.6, ease:'power2.out', overwrite:true});
+    else { document.body.style.setProperty('--bg', THEME[m].bg); document.body.style.setProperty('--ink', THEME[m].ink); }
+  }
+  if (user) try { localStorage.setItem(KEY, m); } catch(e){}
+}
+const ui = document.createElement('div'); ui.className = 'hmode'; ui.setAttribute('role', 'group'); ui.setAttribute('aria-label', 'Hero style');
+ui.innerHTML = '<small><span lang-en>Pick your hero</span><span lang-ja>ヒーローを選ぶ</span></small><div class="seg"><button type="button" data-m="shapes" data-cur="link"><i></i>Shapes</button><button type="button" data-m="liquid" data-cur="link"><i></i>Liquid</button></div>';
+document.body.appendChild(ui);
+addEventListener('scroll', () => ui.classList.toggle('off', scrollY > innerHeight * .4 || !!window.__detailOpen), {passive:true});
+ui.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.m !== mode) setMode(b.dataset.m, true); });
+setMode(mode, false);
+
+/* liquid colour shader */
+const cv = document.getElementById('liq'), gl = cv.getContext('webgl', {antialias:false, premultipliedAlpha:false, alpha:true});
+if (gl){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, MAX = 16;
+  const COLORS = ['#1f3cff','#ff4f8e','#ffbf1f','#ff7a1f','#1fd1a0','#a58bff','#ff3b4f'];
+  const hex = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16) / 255);
+  const fs = `precision highp float;
+  uniform vec2 uRes; uniform vec3 uB[${MAX}]; uniform vec3 uC[${MAX}]; uniform int uN; uniform float uT;
+  void main(){
+    vec2 uv = gl_FragCoord.xy / uRes.y; float f = 0.; vec3 col = vec3(0.); float ws = 0.;
+    for (int i = 0; i < ${MAX}; i++){ if (i >= uN) break; vec2 d = uv - uB[i].xy; float r = uB[i].z; float v = r*r / (dot(d,d) + 1e-4); f += v; col += uC[i]*v*v; ws += v*v; }
+    col /= max(ws, 1e-4);
+    float edge = smoothstep(.95, 1.05, f);
+    float shade = clamp(1. - .12 / max(f - .6, .12), 0., 1.);
+    vec3 lit = col * (.82 + .25*shade) + vec3(.18) * pow(clamp(f - 1.4, 0., 1.), 2.) * .6;
+    float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233)) + uT) * 43758.5453) * .04;
+    gl_FragColor = vec4(lit - grain, edge);
+  }`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = {res:gl.getUniformLocation(pr, 'uRes'), b:gl.getUniformLocation(pr, 'uB'), c:gl.getUniformLocation(pr, 'uC'), n:gl.getUniformLocation(pr, 'uN'), t:gl.getUniformLocation(pr, 'uT')};
+  let W = 1, H = 1;
+  function size(){ const d = Math.min(devicePixelRatio, 1.5); W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; gl.viewport(0, 0, cv.width, cv.height); }
+  size(); addEventListener('resize', size);
+  const balls = [];
+  function add(x, y, r, col, burst){ balls.push({x, y, r, c:hex(col), vx:burst ? (Math.random()-.5)*.02 : 0, vy:burst ? (Math.random()-.5)*.02 : 0, ph:Math.random()*6, sp:.15 + Math.random()*.25, hx:x, hy:y}); if (balls.length > MAX - 1) balls.splice(0, 1); }
+  const N = innerWidth < 700 ? 6 : 8;
+  for (let i = 0; i < N; i++) add(Math.random()*W/H, Math.random(), .09 + Math.random()*.08, COLORS[i % COLORS.length], false);
+  const m = {x:-9, y:-9, tx:-9, ty:-9, on:false};
+  const inHero = () => scrollY < innerHeight * .55;
+  addEventListener('pointermove', e => { if (!inHero()){ m.on = false; return; } m.tx = e.clientX / H; m.ty = 1 - e.clientY / H; if (!m.on){ m.x = m.tx; m.y = m.ty; m.on = true; } });
+  addEventListener('pointerleave', () => { m.on = false; });
+  let ci = 0;
+  addEventListener('pointerdown', e => {
+    if (mode !== 'liquid' || !inHero() || window.__detailOpen || e.target.closest('a, button, .nav, .detail, .hmode')) return;
+    add(e.clientX / H, 1 - e.clientY / H, .07 + Math.random()*.05, COLORS[(ci++) % COLORS.length], true);
+  });
+  const B = new Float32Array(MAX*3), Cc = new Float32Array(MAX*3), curC = hex('#141414');
+  let back = false;
+  function frame(t){
+    requestAnimationFrame(frame);
+    if (mode !== 'liquid' || window.__detailOpen) return;
+    t /= 1000;
+    const prog = scrollY / innerHeight, nb = prog > .55; if (nb !== back){ back = nb; cv.classList.toggle('back', back); }
+    m.x += (m.tx - m.x) * .12; m.y += (m.ty - m.y) * .12;
+    const drift = prog * .35;
+    balls.forEach((b, i) => {
+      const hx = b.hx + (reduce ? 0 : Math.sin(t*b.sp + b.ph) * .12), hy = b.hy + (reduce ? 0 : Math.cos(t*b.sp*1.3 + b.ph) * .1);
+      b.vx += (hx - b.x) * .002; b.vy += (hy - b.y) * .002;
+      if (m.on){ const dx = b.x - m.x, dy = b.y - m.y, d = Math.hypot(dx, dy); if (d < .25){ const f = (.25 - d) * .006; b.vx += dx/(d||1)*f; b.vy += dy/(d||1)*f; } }
+      b.vx *= .94; b.vy *= .94; b.x += b.vx; b.y += b.vy;
+      const py = ((b.y + drift * (i % 2 ? 1 : .6)) % 1.3 + 1.3) % 1.3 - .15;
+      B.set([b.x, py, b.r], i*3); Cc.set(b.c, i*3);
+    });
+    let n = balls.length;
+    if (m.on && !back){ B.set([m.x, m.y, .05], n*3); Cc.set(curC, n*3); n++; }
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(U.res, cv.width, cv.height); gl.uniform3fv(U.b, B); gl.uniform3fv(U.c, Cc); gl.uniform1i(U.n, n); gl.uniform1f(U.t, t % 10);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  requestAnimationFrame(frame);
+}
+}
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry as RB} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const hero = document.querySelector('.hero');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r = new THREE.WebGLRenderer({antialias:true, alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio, 2));
+r.setSize(innerWidth, innerHeight);
+r.toneMapping = THREE.ACESFilmicToneMapping;
+r.domElement.id = 'bg3d'; document.body.appendChild(r.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.06).texture;
+const cam = new THREE.PerspectiveCamera(35, innerWidth/innerHeight, .1, 100);
+cam.position.z = 18;
+scene.add(new THREE.HemisphereLight('#ffffff', '#6a4cff', .9));
+const key = new THREE.DirectionalLight('#fff6ea', 1.3); key.position.set(-4, 6, 8); scene.add(key);
+const rim = new THREE.DirectionalLight('#cfe0ff', .6); rim.position.set(5, -2, -4); scene.add(rim);
+let H = Math.tan(THREE.MathUtils.degToRad(17.5)) * 18, W = H * cam.aspect;
+const world = new THREE.Group(); scene.add(world);
+
+const C = {yellow:'#ffbf1f', pink:'#ff4f8e', orange:'#ff7a1f', red:'#ff3b4f', white:'#ffffff', mint:'#1fd1a0', lilac:'#a58bff', ink:'#2a2140'};
+const MC = {};
+const M = c => MC[c] ||= new THREE.MeshPhysicalMaterial({color:c, roughness:.42, clearcoat:.35, clearcoatRoughness:.35, sheen:.15, sheenRoughness:.6, sheenColor:'#ffffff', envMapIntensity:.55});
+const PI = Math.PI, V = (x,y,z=0) => new THREE.Vector3(x,y,z);
+const mesh = (g, m, x=0, y=0, z=0, rz=0) => { const o = new THREE.Mesh(g, m); o.position.set(x,y,z); o.rotation.z = rz; return o; };
+const grp = (...ch) => { const g = new THREE.Group(); ch.flat().forEach(c => g.add(c)); return g; };
+const puff = (shape, depth=.06, bev=.34) => { const g = new THREE.ExtrudeGeometry(shape, {depth, bevelEnabled:true, bevelThickness:bev, bevelSize:bev*.7, bevelSegments:10, curveSegments:40}); g.center(); g.computeVertexNormals(); return g; };
+function roundPoly(pts, rad){
+  const s = new THREE.Shape(), n = pts.length;
+  for (let i=0;i<n;i++){
+    const p = pts[i], a = pts[(i-1+n)%n], b = pts[(i+1)%n];
+    const da = Math.hypot(a[0]-p[0], a[1]-p[1]), db = Math.hypot(b[0]-p[0], b[1]-p[1]);
+    const ra = Math.min(rad, da/2)/da, rb = Math.min(rad, db/2)/db;
+    const p1 = [p[0]+(a[0]-p[0])*ra, p[1]+(a[1]-p[1])*ra], p2 = [p[0]+(b[0]-p[0])*rb, p[1]+(b[1]-p[1])*rb];
+    i ? s.lineTo(...p1) : s.moveTo(...p1); s.quadraticCurveTo(p[0], p[1], ...p2);
+  }
+  s.closePath(); return s;
+}
+const starPts = (n=5, ro=1, ri=.5) => [...Array(n*2)].map((_, i) => { const a = i*PI/n + PI/2, rr = i%2 ? ri : ro; return [Math.cos(a)*rr, Math.sin(a)*rr]; });
+function heart(){ const s = new THREE.Shape(); s.moveTo(0,.32); s.bezierCurveTo(0,.62,-.42,.92,-.76,.62); s.bezierCurveTo(-1.08,.32,-.92,-.18,0,-.82); s.bezierCurveTo(.92,-.18,1.08,.32,.76,.62); s.bezierCurveTo(.42,.92,0,.62,0,.32); return s; }
+function sparkle(){ const s = new THREE.Shape(), k = .16; s.moveTo(0,1); s.quadraticCurveTo(k,k,1,0); s.quadraticCurveTo(k,-k,0,-1); s.quadraticCurveTo(-k,-k,-1,0); s.quadraticCurveTo(-k,k,0,1); return s; }
+const tube = (pts, rad, col) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, rad, 28), M(col));
+const KIT = [
+  () => grp(mesh(puff(roundPoly(starPts(), .16)), M(C.yellow))),
+  () => grp(mesh(puff(heart(), .08, .4), M(C.pink))),
+  () => grp(tube([...Array(7)].map((_, i) => V(-1.5 + i*.5, i%2 ? .32 : -.32)), .22, C.orange)),
+  () => grp(mesh(new THREE.TorusGeometry(.62,.34,40,80), M(C.white))),
+  () => grp(mesh(new RB(1.7,.62,.62,6,.3), M(C.red)), mesh(new RB(.62,1.7,.62,6,.3), M(C.red))),
+  () => grp([[C.red,.92],[C.yellow,.64],[C.mint,.36]].map(([c, rr]) => mesh(new THREE.TorusGeometry(rr,.14,28,64,PI), M(c), 0, -.3))),
+  () => grp(mesh(puff(sparkle(), .05, .26), M(C.lilac))),
+  () => grp(mesh(new THREE.SphereGeometry(.9,48,32), M(C.yellow)), mesh(new THREE.CapsuleGeometry(.07,.14,8,16), M(C.ink), -.28, .22, .87), mesh(new THREE.CapsuleGeometry(.07,.14,8,16), M(C.ink), .28, .22, .87), mesh(new THREE.TorusGeometry(.28,.055,16,40,PI), M(C.ink), 0, -.06, .84, PI)),
+  () => grp(mesh(new THREE.CapsuleGeometry(.4,.45,16,32).rotateZ(PI/2), M(C.white), -.32), mesh(new THREE.CapsuleGeometry(.4,.45,16,32).rotateZ(PI/2), M(C.pink), .32)),
+  () => grp(mesh(new RB(1.2,1.2,1.2,8,.36), M(C.mint)))
+];
+
+const bodies = [], rnd = (a,b) => a + Math.random()*(b-a);
+let k = 0;
+function make(x, y, burst, delay=0){
+  const g = KIT[k++ % KIT.length](), s = rnd(1.1, 1.55);
+  g.position.set(x, y, rnd(-2, 2));
+  const base = new THREE.Euler(rnd(-.45,.45), rnd(-.55,.55), rnd(-.7,.7));
+  g.rotation.copy(base); g.scale.setScalar(0); world.add(g);
+  bodies.push({g, s, base, grow:-delay, ph:rnd(0,6), drift:rnd(.6,1.6), q:g.position.clone(),
+    home:V(burst ? x + rnd(-2.2,2.2) : x, burst ? y + rnd(-2.2,2.2) : y, g.position.z),
+    v:V(burst ? rnd(-.4,.4) : 0, burst ? rnd(-.4,.4) : 0), rv:V(0,0,0)});
+  if (bodies.length > 40){ const o = bodies.shift(); world.remove(o.g); o.g.traverse(m => m.geometry && m.geometry.dispose()); }
+}
+const N = innerWidth < 700 ? 7 : 11;
+for (let i=0;i<N;i++) make(rnd(-W*.9, W*.9), rnd(-H*.85, H*.85), false, i*.06 + .4);
+
+const mouse = new THREE.Vector2(9999, 9999);
+const toWorld = e => [(e.clientX/innerWidth*2-1) * W, -(e.clientY/innerHeight*2-1) * H];
+const inHero = () => scrollY < innerHeight * .55;
+addEventListener('pointermove', e => { if (inHero()) mouse.set(...toWorld(e)); else mouse.set(9999, 9999); });
+addEventListener('pointerleave', () => mouse.set(9999, 9999));
+addEventListener('pointerdown', e => {
+  if (!inHero() || window.__detailOpen || window.__hero === 'liquid' || e.target.closest('a, button, .nav, .detail, .hmode')) return;
+  const [x, y] = toWorld(e); for (let i=0;i<3;i++) make(x, y, true, i*.08);
+});
+addEventListener('resize', () => { cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix(); r.setSize(innerWidth, innerHeight); W = H * cam.aspect; });
+
+/* after the hero the shapes stay as a soft background layer that loops with the scroll */
+const wrap = (v, L) => ((v + L) % (2*L) + 2*L) % (2*L) - L;
+const tmp = V(0,0), clock = new THREE.Clock(), cv = r.domElement;
+let lastY = scrollY, back = false;
+function tick(){
+  requestAnimationFrame(tick);
+  if (window.__detailOpen && cv.style.visibility !== 'hidden'){ cv.style.visibility = 'hidden'; }
+  if (window.__detailOpen || window.__hero === 'liquid') return;
+  if (cv.style.visibility === 'hidden') cv.style.visibility = '';
+  const t = clock.getElapsedTime(), sy = scrollY, vel = sy - lastY; lastY = sy;
+  const prog = sy / innerHeight, L = H * 1.25;
+  const nb = prog > .55; if (nb !== back){ back = nb; cv.classList.toggle('back', back); }
+  for (const b of bodies){
+    const q = b.q, rot = b.g.rotation;
+    tmp.copy(b.home);
+    if (!reduce){ tmp.y += Math.sin(t*.6 + b.ph)*.35; tmp.x += Math.cos(t*.4 + b.ph)*.2; }
+    b.v.addScaledVector(tmp.sub(q), .018);
+    const off = prog * 5.5 * b.drift, py = wrap(q.y + off, L);
+    const dx = q.x - mouse.x, dy = py - mouse.y, d = Math.hypot(dx, dy), R = 3.4;
+    if (d < R){ const f = (R-d)/R * .55; b.v.x += dx/(d||1)*f; b.v.y += dy/(d||1)*f; b.rv.x -= dy/(d||1)*f*.05; b.rv.y += dx/(d||1)*f*.05; }
+    b.v.multiplyScalar(.88); q.add(b.v);
+    b.g.position.set(q.x, wrap(q.y + off, L), q.z);
+    if (!reduce) b.rv.x += vel * .00012 * b.drift;
+    const sway = reduce ? 0 : Math.sin(t*.8 + b.ph)*.15;
+    b.rv.x += (b.base.x + sway - rot.x)*.01; b.rv.y += (b.base.y - sway - rot.y)*.01; b.rv.z += (b.base.z - rot.z)*.01;
+    b.rv.multiplyScalar(.94); rot.x += b.rv.x; rot.y += b.rv.y; rot.z += b.rv.z;
+    if (b.grow < 1){ b.grow = Math.min(1, b.grow + .05); const g = Math.max(0, b.grow), e = 1 - Math.pow(1-g, 3); b.g.scale.setScalar(b.s * e * (1 + Math.sin(g*PI)*.25)); }
+  }
+  r.render(scene, cam);
+}
+tick();
+</script>
+</body></html>

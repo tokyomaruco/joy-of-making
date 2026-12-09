@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero 시안 — The Joy of Making</title>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,500..900&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful studio review · IDEA a toy-maker's test bench · PICTURE each live hero fills the frame
+   COLOUR black bar, vivid heroes · TYPE Anybody + Noto Sans KR · LAYOUT tab bar on top, iframe below */
+html,body{margin:0;height:100%;background:#111;color:#fff;font-family:"Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+.bar{height:auto;min-height:64px;display:flex;align-items:center;gap:20px;padding:10px 20px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:800 15px/1 Anybody,sans-serif;font-stretch:110%;padding:0 16px;height:44px;border-radius:22px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.tabs button[aria-selected=true]{background:#fff;color:#111}
+.tabs button:focus-visible{outline:3px solid #ffd400;outline-offset:2px}
+.desc{flex:1 1 280px;font-size:14px;line-height:1.5;color:#ddd}
+iframe{display:block;width:100%;height:calc(100vh - 64px);border:0;background:#fff}
+@media(max-width:700px){iframe{height:calc(100vh - 130px)}}
+</style>
+</head><body>
+<div class="bar">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-k="a">A · Toy Box</button>
+    <button role="tab" data-k="b">B · Paint</button>
+    <button role="tab" data-k="c">C · Kinetic Type</button>
+    <button role="tab" data-k="d">D · Jelly &amp; Fuzzy</button>
+    <button role="tab" data-k="e">E · My assets</button>
+    <button role="tab" data-k="f">F · Liquid Color</button>
+    <button role="tab" data-k="g">G · Sticker Desk</button>
+    <button role="tab" data-k="h">H · Shape Grid</button>
+    <button role="tab" data-k="i">I · Falling Friends</button>
+  </div>
+  <div class="desc" id="desc"></div>
+</div>
+<iframe id="f" title="Hero prototype"></iframe>
+<script>
+{
+const D = {
+  a: '토스 스타일의 말랑한 3D Joy Shapes(별·하트·스퀴글·무지개·스마일 등)가 커서를 피해 튕겨 다니고, 클릭하면 새 파츠가 "만들어져요" — Three.js.',
+  b: '커서가 붓이 돼요. 지나간 자리에 비비드 컬러 선이 그려지고, 그 위로 타이틀 색이 반전돼요. 클릭하면 스탬프, 가만히 두면 혼자 그려요 — Canvas.',
+  d: '반투명 젤리 파츠와 털이 보송한 퍼 파츠를 섞은 버전. 젤리가 뒤의 타이틀을 굴절시켜 보여줘요. 아래 버튼으로 배경을 파랑/화이트로 바꿔 비교할 수 있어요 — Three.js (투과 재질 + 셸 퍼).',
+  i: '귀여운 오리지널 캐릭터들이 위에서 떨어져 바닥에 쌓여요. 클릭하면 한 명씩 더 떨어지고, 잡아서 던질 수 있어요. 세게 부딪히면 > < 표정, 커서를 눈으로 따라보고 가끔 눈을 깜빡여요 — 2D 물리(Matter.js).',
+  f: '3D 없이 셰이더로 만든 액체 컬러. 비비드 컬러 방울들이 녹아 섞이며 떠다니고, 커서가 휘저어요. 클릭하면 새 색이 떨어져요. 타이틀은 색에 따라 자동 반전 — WebGL 셰이더(가벼움).',
+  g: '작업 책상 콘셉트. 작품 사진과 별·하트·스마일 스티커, 카테고리 라벨이 흩어져 있고 직접 드래그해서 옮길 수 있어요. 빈 곳을 클릭하면 스티커가 찍혀요 — DOM만 사용.',
+  h: '바우하우스 도형 그리드. 타일마다 원·삼각형·반원이 들어 있고 커서가 지나가면 모양과 색이 뒤집혀요. 클릭하면 파도처럼 전체가 바뀌어요 — CSS 애니메이션.',
+  e: '직접 만든 GLB 에셋 8개(마스코트 2, 젤리 2, 도형 4)를 넣은 버전. 젤리 재질과 마스코트 털은 파일에 들어 있는 그대로 살렸어요. 배경 Blue/White 전환 가능 — Three.js.',
+  c: '글자 하나하나의 굵기·폭이 커서와의 거리에 따라 살아 움직여요. 클릭하면 글자가 흩어졌다 모이고 배경 컬러가 바뀌어요 — 가변 폰트 + 스프링 물리.'
+};
+const f = document.getElementById('f'), desc = document.getElementById('desc'), tabs = [...document.querySelectorAll('[data-k]')];
+function show(k){
+  if (!D[k]) k = 'a';
+  f.src = k + '.html'; desc.textContent = D[k];
+  tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.k === k));
+  if (location.hash !== '#' + k) history.replaceState(null, '', '#' + k);
+}
+tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.k)));
+addEventListener('keydown', e => { if (e.target === document.body && 'abcdefghi'.includes(e.key)) show(e.key); });
+show(location.hash.slice(1));
+}
+</script>
+</body></html>

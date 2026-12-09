@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A — Joy Shapes</title>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#1f3cff;color:#fff;font-family:Anybody,system-ui,sans-serif;cursor:none}
+.t{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;pointer-events:none;z-index:1}
+h1{margin:0;font-size:clamp(56px,13vw,230px);line-height:.84;font-weight:900;font-stretch:125%;letter-spacing:-.03em}
+h1 span{display:block}
+.top{position:fixed;left:6vw;top:24px;font-weight:800;font-size:16px;letter-spacing:.02em;z-index:3}
+.meta{position:fixed;left:6vw;right:6vw;bottom:28px;display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:500;z-index:3;flex-wrap:wrap;pointer-events:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:2}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;mix-blend-mode:difference;z-index:6;pointer-events:none;transition:width .25s,height .25s,margin .25s}
+#cur.big{width:80px;height:80px;margin:-40px 0 0 -40px}
+@media (hover:none){#cur{display:none}html,body{cursor:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div class="top">D.</div>
+<div class="t"><h1><span>The Joy</span><span>of Making</span></h1></div>
+<div class="meta"><span>UI/UX Designer</span><span>Move to push · Click to make</span></div>
+<div id="cur"></div>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry as RB} from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r = new THREE.WebGLRenderer({antialias:true, alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio, 2));
+r.setSize(innerWidth, innerHeight);
+r.toneMapping = THREE.ACESFilmicToneMapping;
+r.toneMappingExposure = 1.0;
+document.body.appendChild(r.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.06).texture;
+const cam = new THREE.PerspectiveCamera(35, innerWidth/innerHeight, .1, 100);
+cam.position.z = 18;
+/* soft studio light, Toss-style: bright top, hue-tinted underside, no harsh speculars */
+scene.add(new THREE.HemisphereLight('#ffffff', '#6a4cff', .9));
+const key = new THREE.DirectionalLight('#fff6ea', 1.3); key.position.set(-4, 6, 8); scene.add(key);
+const rim = new THREE.DirectionalLight('#cfe0ff', .6); rim.position.set(5, -2, -4); scene.add(rim);
+let H = Math.tan(THREE.MathUtils.degToRad(17.5)) * 18, W = H * cam.aspect;
+
+/* ---------- puffy part kit ---------- */
+const C = {yellow:'#ffbf1f', pink:'#ff4f8e', orange:'#ff7a1f', red:'#ff3b4f', white:'#ffffff', mint:'#1fd1a0', lilac:'#a58bff', ink:'#2a2140'};
+const MC = {};
+const M = c => MC[c] ||= new THREE.MeshPhysicalMaterial({color:c, roughness:.42, clearcoat:.35, clearcoatRoughness:.35, sheen:.15, sheenRoughness:.6, sheenColor:'#ffffff', envMapIntensity:.55});
+const PI = Math.PI, V = (x,y,z=0) => new THREE.Vector3(x,y,z);
+const mesh = (g, m, x=0, y=0, z=0, rz=0) => { const o = new THREE.Mesh(g, m); o.position.set(x,y,z); o.rotation.z = rz; return o; };
+const grp = (...ch) => { const g = new THREE.Group(); ch.flat().forEach(c => g.add(c)); return g; };
+const puff = (shape, depth=.06, bev=.34) => {
+  const g = new THREE.ExtrudeGeometry(shape, {depth, bevelEnabled:true, bevelThickness:bev, bevelSize:bev*.7, bevelSegments:10, curveSegments:40});
+  g.center(); g.computeVertexNormals(); return g;
+};
+function roundPoly(pts, rad){
+  const s = new THREE.Shape(), n = pts.length;
+  for (let i=0;i<n;i++){
+    const p = pts[i], a = pts[(i-1+n)%n], b = pts[(i+1)%n];
+    const da = Math.hypot(a[0]-p[0], a[1]-p[1]), db = Math.hypot(b[0]-p[0], b[1]-p[1]);
+    const ra = Math.min(rad, da/2)/da, rb = Math.min(rad, db/2)/db;
+    const p1 = [p[0]+(a[0]-p[0])*ra, p[1]+(a[1]-p[1])*ra], p2 = [p[0]+(b[0]-p[0])*rb, p[1]+(b[1]-p[1])*rb];
+    i ? s.lineTo(...p1) : s.moveTo(...p1);
+    s.quadraticCurveTo(p[0], p[1], ...p2);
+  }
+  s.closePath(); return s;
+}
+const starPts = (n=5, ro=1, ri=.5) => [...Array(n*2)].map((_, i) => { const a = i*PI/n + PI/2, rr = i%2 ? ri : ro; return [Math.cos(a)*rr, Math.sin(a)*rr]; });
+function heart(){
+  const s = new THREE.Shape(); s.moveTo(0,.32);
+  s.bezierCurveTo(0,.62,-.42,.92,-.76,.62); s.bezierCurveTo(-1.08,.32,-.92,-.18,0,-.82);
+  s.bezierCurveTo(.92,-.18,1.08,.32,.76,.62); s.bezierCurveTo(.42,.92,0,.62,0,.32); return s;
+}
+function sparkle(){
+  const s = new THREE.Shape(), k = .16; s.moveTo(0,1);
+  s.quadraticCurveTo(k,k,1,0); s.quadraticCurveTo(k,-k,0,-1); s.quadraticCurveTo(-k,-k,-1,0); s.quadraticCurveTo(-k,k,0,1); return s;
+}
+const tube = (pts, rad, col) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, rad, 28), M(col));
+const ball = (rad, col, x=0, y=0, z=0) => mesh(new THREE.SphereGeometry(rad, 48, 32), M(col), x, y, z);
+
+const KIT = [
+  () => grp(mesh(puff(roundPoly(starPts(), .16)), M(C.yellow))),
+  () => grp(mesh(puff(heart(), .08, .4), M(C.pink))),
+  () => grp(tube([...Array(7)].map((_, i) => V(-1.5 + i*.5, i%2 ? .32 : -.32)), .22, C.orange)),
+  () => grp(mesh(new THREE.TorusGeometry(.62,.34,40,80), M(C.white))),
+  () => grp(mesh(new RB(1.7,.62,.62,6,.3), M(C.red)), mesh(new RB(.62,1.7,.62,6,.3), M(C.red))),
+  () => grp([[C.red,.92],[C.yellow,.64],[C.mint,.36]].map(([c, rr]) => mesh(new THREE.TorusGeometry(rr,.14,28,64,PI), M(c), 0, -.3))),
+  () => grp(mesh(puff(sparkle(), .05, .26), M(C.lilac))),
+  () => grp(ball(.9, C.yellow), mesh(new THREE.CapsuleGeometry(.07,.14,8,16), M(C.ink), -.28, .22, .87), mesh(new THREE.CapsuleGeometry(.07,.14,8,16), M(C.ink), .28, .22, .87),
+            mesh(new THREE.TorusGeometry(.28,.055,16,40,PI), M(C.ink), 0, -.06, .84, PI)),
+  () => grp(mesh(new THREE.CapsuleGeometry(.4,.45,16,32).rotateZ(PI/2), M(C.white), -.32), mesh(new THREE.CapsuleGeometry(.4,.45,16,32).rotateZ(PI/2), M(C.pink), .32)),
+  () => grp(mesh(new RB(1.2,1.2,1.2,8,.36), M(C.mint)))
+];
+
+/* ---------- bodies & physics ---------- */
+const bodies = [], rnd = (a,b) => a + Math.random()*(b-a);
+let k = 0;
+function make(x, y, burst, delay=0){
+  const g = KIT[k++ % KIT.length]();
+  const s = rnd(.85, 1.2);
+  g.position.set(x, y, rnd(-2, 2));
+  const base = new THREE.Euler(rnd(-.45,.45), rnd(-.55,.55), rnd(-.7,.7));
+  g.rotation.copy(base); g.scale.setScalar(0);
+  scene.add(g);
+  bodies.push({g, s, base, grow:-delay, ph:rnd(0,6),
+    home: V(burst ? x + rnd(-2.2,2.2) : x, burst ? y + rnd(-2.2,2.2) : y, g.position.z),
+    v: V(burst ? rnd(-.4,.4) : 0, burst ? rnd(-.4,.4) : 0), rv: V(0,0,0)});
+  if (bodies.length > 40){ const o = bodies.shift(); scene.remove(o.g); o.g.traverse(m => m.geometry && m.geometry.dispose()); }
+}
+const N = innerWidth < 700 ? 10 : 16;
+for (let i=0;i<N;i++) make(rnd(-W*.9, W*.9), rnd(-H*.85, H*.85), false, i*.06);
+
+const mouse = new THREE.Vector2(9999, 9999), cur = document.getElementById('cur');
+let cx = innerWidth/2, cy = innerHeight/2, tx = cx, ty = cy;
+const toWorld = e => [(e.clientX/innerWidth*2-1) * W, -(e.clientY/innerHeight*2-1) * H];
+addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; mouse.set(...toWorld(e)); });
+addEventListener('pointerleave', () => mouse.set(9999, 9999));
+addEventListener('pointerdown', e => { const [x, y] = toWorld(e); for (let i=0;i<3;i++) make(x, y, true, i*.08); });
+addEventListener('resize', () => { cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix(); r.setSize(innerWidth, innerHeight); W = H * cam.aspect; });
+
+const tmp = V(0,0), clock = new THREE.Clock();
+function tick(){
+  const t = clock.getElapsedTime();
+  cx += (tx-cx)*.2; cy += (ty-cy)*.2;
+  cur.style.transform = `translate(${cx}px,${cy}px)`;
+  let near = false;
+  for (const b of bodies){
+    const p = b.g.position, rot = b.g.rotation;
+    tmp.copy(b.home);
+    if (!reduce){ tmp.y += Math.sin(t*.6 + b.ph)*.35; tmp.x += Math.cos(t*.4 + b.ph)*.2; }
+    b.v.addScaledVector(tmp.sub(p), .018);
+    const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy), R = 3.4;
+    if (d < R){ const f = (R-d)/R * .55; b.v.x += dx/(d||1)*f; b.v.y += dy/(d||1)*f; b.rv.x -= dy/(d||1)*f*.05; b.rv.y += dx/(d||1)*f*.05; near = near || d < 1.6; }
+    b.v.multiplyScalar(.88); p.add(b.v);
+    const sway = reduce ? 0 : Math.sin(t*.8 + b.ph)*.15;
+    b.rv.x += (b.base.x + sway - rot.x)*.01; b.rv.y += (b.base.y - sway - rot.y)*.01; b.rv.z += (b.base.z - rot.z)*.01;
+    b.rv.multiplyScalar(.94);
+    rot.x += b.rv.x; rot.y += b.rv.y; rot.z += b.rv.z;
+    if (b.grow < 1){ b.grow = Math.min(1, b.grow + .05); const g = Math.max(0, b.grow), e = 1 - Math.pow(1-g, 3); b.g.scale.setScalar(b.s * e * (1 + Math.sin(g*PI)*.25)); }
+  }
+  cur.classList.toggle('big', near);
+  r.render(scene, cam);
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body></html>

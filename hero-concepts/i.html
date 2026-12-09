@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I — Falling Friends</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f4f1ea;font-family:Unbounded,system-ui,sans-serif;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:2;cursor:grab}
+canvas:active{cursor:grabbing}
+.t{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;color:#1f3cff;pointer-events:none;z-index:1}
+h1{margin:0;font-size:clamp(46px,10vw,180px);line-height:.92;font-weight:900;letter-spacing:-.03em}
+.sub{margin:clamp(16px,3vh,28px) 0 0;font-size:clamp(15px,1.7vw,26px);font-weight:400;color:#141414}
+.top{position:fixed;left:6vw;top:22px;font-weight:900;font-size:24px;color:#141414;z-index:3}
+.meta{position:fixed;left:6vw;right:6vw;top:28px;display:flex;justify-content:flex-end;gap:12px;font-size:13px;color:#141414;z-index:3;pointer-events:none}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+</head><body>
+<div class="top">D.</div>
+<div class="t"><h1>The Joy<br>of Making</h1><p class="sub">I follow my curiosity and see what I can make.</p></div>
+<div class="meta"><span>Click to drop a friend · Drag to toss</span></div>
+<canvas id="c"></canvas>
+<script>
+{
+const {Engine, Bodies, Body, Composite, Mouse, MouseConstraint, Events} = Matter;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const engine = Engine.create({gravity:{y:1.1}}), world = engine.world;
+let W = innerWidth, H = innerHeight, dpr = 1, walls = [];
+function size(){
+  W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio, 2);
+  cv.width = W*dpr; cv.height = H*dpr;
+  Composite.remove(world, walls);
+  const o = {isStatic:true, friction:.6};
+  walls = [Bodies.rectangle(W/2, H + 50, W*3, 100, o), Bodies.rectangle(-50, H/2, 100, H*4, o), Bodies.rectangle(W + 50, H/2, 100, H*4, o)];
+  Composite.add(world, walls);
+}
+size(); addEventListener('resize', size);
+
+/* ---- original characters ---- */
+const KINDS = [
+  {shape:'circle', body:'#ffbf1f', cheek:'#ff8a5c', deco:'sprout'},
+  {shape:'box', body:'#ff4f8e', cheek:'#ff9cc0', deco:'ears'},
+  {shape:'circle', body:'#1fd1a0', cheek:'#a5f2d8', deco:'antenna'},
+  {shape:'pill', body:'#1f3cff', cheek:'#8fa2ff', deco:'none'},
+  {shape:'circle', body:'#ff7a1f', cheek:'#ffc08f', deco:'bow'},
+  {shape:'box', body:'#a58bff', cheek:'#d9cdff', deco:'horns'},
+  {shape:'circle', body:'#ffffff', cheek:'#ffb3c8', deco:'star'},
+  {shape:'pill', body:'#ff3b4f', cheek:'#ffa0a8', deco:'sprout'}
+];
+const friends = [];
+let ki = 0;
+function drop(x, y, vx = 0){
+  const k = KINDS[ki++ % KINDS.length], s = (W < 700 ? 34 : 46) * (.85 + Math.random()*.4);
+  const opt = {restitution:.45, friction:.4, frictionAir:.01, density:.002};
+  let b;
+  if (k.shape === 'circle') b = Bodies.circle(x, y, s, opt);
+  else if (k.shape === 'box') b = Bodies.rectangle(x, y, s*1.9, s*1.7, Object.assign({chamfer:{radius:s*.6}}, opt));
+  else b = Bodies.rectangle(x, y, s*2.4, s*1.5, Object.assign({chamfer:{radius:s*.75}}, opt));
+  Body.setVelocity(b, {x:vx, y:2});
+  Body.setAngularVelocity(b, (Math.random() - .5) * .15);
+  Composite.add(world, b);
+  friends.push({b, k, s, squash:0, ouch:0, blink:Math.random()*4, look:Math.random()*6});
+  if (friends.length > (W < 700 ? 22 : 34)){ const o = friends.shift(); Composite.remove(world, o.b); }
+}
+let auto = 0;
+const N0 = W < 700 ? 10 : 16;
+const timer = setInterval(() => { if (auto++ >= N0) return clearInterval(timer); drop(W*(.15 + Math.random()*.7), -80, (Math.random()-.5)*3); }, reduce ? 60 : 280);
+
+const mouse = Mouse.create(cv); mouse.pixelRatio = 1;
+const mc = MouseConstraint.create(engine, {mouse, constraint:{stiffness:.2, render:{visible:false}}});
+Composite.add(world, mc);
+mouse.element.removeEventListener('wheel', mouse.mousewheel); mouse.element.removeEventListener('DOMMouseScroll', mouse.mousewheel);
+let downAt = null;
+cv.addEventListener('pointerdown', e => { downAt = {x:e.clientX, y:e.clientY, t:performance.now(), hit:!!Matter.Query.point(friends.map(f => f.b), {x:e.clientX, y:e.clientY}).length}; });
+cv.addEventListener('pointerup', e => {
+  if (!downAt) return; const moved = Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y);
+  if (!downAt.hit && moved < 6) drop(e.clientX, Math.min(e.clientY, H*.3) - 60);
+  downAt = null;
+});
+Events.on(engine, 'collisionStart', ev => {
+  for (const p of ev.pairs){
+    const sp = Math.hypot(p.bodyA.velocity.x - p.bodyB.velocity.x, p.bodyA.velocity.y - p.bodyB.velocity.y);
+    if (sp < 3) continue;
+    for (const f of friends) if (f.b === p.bodyA || f.b === p.bodyB){ f.squash = Math.min(.28, sp * .03); if (sp > 7) f.ouch = .6; }
+  }
+});
+let mx = W/2, my = H/2;
+addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+
+/* ---- drawing ---- */
+function rr(x, y, w, h, r){ ctx.beginPath(); ctx.roundRect(x - w/2, y - h/2, w, h, r); }
+function deco(f, top){
+  const s = f.s, k = f.k; ctx.fillStyle = k.body; ctx.strokeStyle = '#141414'; ctx.lineWidth = 3;
+  if (k.deco === 'sprout'){ ctx.beginPath(); ctx.moveTo(0, top); ctx.quadraticCurveTo(2, top - s*.35, 0, top - s*.45); ctx.stroke();
+    ctx.fillStyle = '#1fd1a0'; ctx.beginPath(); ctx.ellipse(-s*.16, top - s*.45, s*.18, s*.09, -.5, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(s*.16, top - s*.47, s*.18, s*.09, .5, 0, 7); ctx.fill(); ctx.stroke(); }
+  else if (k.deco === 'ears'){ for (const d of [-1, 1]){ ctx.beginPath(); ctx.ellipse(d*s*.55, top + s*.05, s*.24, s*.3, d*.3, 0, 7); ctx.fill(); ctx.stroke(); } }
+  else if (k.deco === 'antenna'){ ctx.beginPath(); ctx.moveTo(0, top); ctx.lineTo(s*.12, top - s*.4); ctx.stroke(); ctx.fillStyle = '#ffbf1f'; ctx.beginPath(); ctx.arc(s*.12, top - s*.46, s*.1, 0, 7); ctx.fill(); ctx.stroke(); }
+  else if (k.deco === 'bow'){ ctx.fillStyle = '#ff4f8e'; for (const d of [-1, 1]){ ctx.beginPath(); ctx.moveTo(s*.25, top + s*.08); ctx.lineTo(s*.25 + d*s*.24, top - s*.06); ctx.lineTo(s*.25 + d*s*.24, top + s*.22); ctx.closePath(); ctx.fill(); ctx.stroke(); } }
+  else if (k.deco === 'horns'){ ctx.fillStyle = '#ffbf1f'; for (const d of [-1, 1]){ ctx.beginPath(); ctx.moveTo(d*s*.35, top + s*.1); ctx.lineTo(d*s*.5, top - s*.28); ctx.lineTo(d*s*.15, top + s*.06); ctx.closePath(); ctx.fill(); ctx.stroke(); } }
+  else if (k.deco === 'star'){ ctx.fillStyle = '#ffbf1f'; ctx.beginPath(); for (let i = 0; i < 10; i++){ const a = i*Math.PI/5 - Math.PI/2, r = i % 2 ? s*.09 : s*.2; ctx.lineTo(s*.3 + Math.cos(a)*r, top + s*.12 + Math.sin(a)*r); } ctx.closePath(); ctx.fill(); ctx.stroke(); }
+}
+function face(f, t){
+  const s = f.s, b = f.b;
+  const ang = Math.atan2(my - b.position.y, mx - b.position.x) - b.angle, lx = Math.cos(ang) * s*.06, ly = Math.sin(ang) * s*.05;
+  const blinking = (t + f.blink) % 4 < .12;
+  ctx.fillStyle = '#141414'; ctx.strokeStyle = '#141414'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+  const ex = s*.3, ey = -s*.06;
+  if (f.ouch > 0){ for (const d of [-1, 1]){ ctx.beginPath(); ctx.moveTo(d*ex + d*s*.07, ey - s*.07); ctx.lineTo(d*ex - d*s*.05, ey); ctx.lineTo(d*ex + d*s*.07, ey + s*.07); ctx.stroke(); }
+    ctx.beginPath(); ctx.ellipse(0, s*.2, s*.09, s*.07, 0, 0, 7); ctx.fill(); }
+  else {
+    for (const d of [-1, 1]){
+      if (blinking){ ctx.beginPath(); ctx.moveTo(d*ex - s*.07, ey); ctx.lineTo(d*ex + s*.07, ey); ctx.stroke(); }
+      else { ctx.beginPath(); ctx.ellipse(d*ex + lx, ey + ly, s*.075, s*.1, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(d*ex + lx + s*.025, ey + ly - s*.035, s*.025, 0, 7); ctx.fill(); ctx.fillStyle = '#141414'; }
+    }
+    ctx.beginPath(); ctx.arc(0, s*.12, s*.1, .15*Math.PI, .85*Math.PI); ctx.stroke();
+  }
+  ctx.fillStyle = f.k.cheek; ctx.globalAlpha = .75;
+  for (const d of [-1, 1]){ ctx.beginPath(); ctx.ellipse(d*s*.5, s*.12, s*.11, s*.07, 0, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+}
+function draw(t){
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  for (const f of friends){
+    const b = f.b, s = f.s, k = f.k;
+    f.squash *= .85; f.ouch = Math.max(0, f.ouch - 1/60);
+    ctx.save(); ctx.translate(b.position.x, b.position.y); ctx.rotate(b.angle);
+    const sq = reduce ? 0 : f.squash; ctx.scale(1 + sq, 1 - sq);
+    const w = k.shape === 'circle' ? s*2 : k.shape === 'box' ? s*1.9 : s*2.4, h = k.shape === 'circle' ? s*2 : k.shape === 'box' ? s*1.7 : s*1.5;
+    // shadow-ish depth
+    ctx.fillStyle = 'rgba(0,0,0,.12)';
+    if (k.shape === 'circle'){ ctx.beginPath(); ctx.arc(3, 5, s, 0, 7); ctx.fill(); } else { rr(3, 5, w, h, k.shape === 'box' ? s*.6 : s*.75); ctx.fill(); }
+    deco(f, -h/2);
+    ctx.fillStyle = k.body; ctx.strokeStyle = '#141414'; ctx.lineWidth = 3.5;
+    if (k.shape === 'circle'){ ctx.beginPath(); ctx.arc(0, 0, s, 0, 7); } else rr(0, 0, w, h, k.shape === 'box' ? s*.6 : s*.75);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.beginPath(); ctx.ellipse(-w*.22, -h*.26, w*.12, h*.07, -.5, 0, 7); ctx.fill();
+    face(f, t);
+    ctx.restore();
+  }
+}
+let last = performance.now();
+(function loop(now){
+  const dt = Math.min(32, now - last); last = now;
+  Engine.update(engine, dt);
+  draw(now / 1000);
+  requestAnimationFrame(loop);
+})(last);
+}
+</script>
+</body></html>

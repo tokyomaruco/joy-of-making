@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G — Sticker Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#f3f0e8;font-family:Unbounded,system-ui,sans-serif;touch-action:none}
+body{background-image:linear-gradient(#0000000d 1px,transparent 1px),linear-gradient(90deg,#0000000d 1px,transparent 1px);background-size:32px 32px}
+.t{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 5vw;color:#1f3cff;pointer-events:none}
+h1{margin:0;font-size:clamp(46px,10vw,180px);line-height:.92;font-weight:900;letter-spacing:-.03em}
+.sub{margin:clamp(16px,3vh,28px) 0 0;font-size:clamp(15px,1.7vw,26px);font-weight:400;color:#141414}
+.top{position:fixed;left:5vw;top:22px;font-weight:900;font-size:24px;color:#141414;z-index:999}
+.meta{position:fixed;left:5vw;right:5vw;bottom:22px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#141414;z-index:999;flex-wrap:wrap;pointer-events:none}
+.st{position:absolute;left:0;top:0;cursor:grab;user-select:none;-webkit-user-select:none;transition:box-shadow .25s,scale .25s;will-change:transform}
+.st:active{cursor:grabbing}
+.st.lift{scale:1.06}
+.photo{background:#fff;padding:10px 10px 34px;border-radius:6px;box-shadow:0 6px 16px #0002}
+.photo img{display:block;width:clamp(150px,16vw,250px);aspect-ratio:4/3;object-fit:cover;border-radius:3px;pointer-events:none}
+.photo b{position:absolute;left:12px;bottom:10px;font-size:12px;font-weight:700;color:#141414}
+.st.lift.photo,.st.lift .shape{box-shadow:0 26px 40px -10px #0004}
+.tape::before{content:"";position:absolute;left:50%;top:-12px;width:70px;height:24px;margin-left:-35px;background:#ffffffa6;border:1px solid #0000000f;rotate:-4deg}
+.shape{display:grid;place-items:center;filter:drop-shadow(0 6px 10px #0002)}
+.shape svg{display:block;width:clamp(70px,8vw,120px);height:auto;pointer-events:none}
+.label{padding:12px 20px;border-radius:999px;font-weight:700;font-size:clamp(14px,1.3vw,18px);box-shadow:0 6px 14px #0002;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.st{transition:none}}
+</style>
+</head><body>
+<div class="top">D.</div>
+<div class="t"><h1>The Joy<br>of Making</h1><p class="sub">I follow my curiosity and see what I can make.</p></div>
+<div id="desk"></div>
+<div class="meta"><span>UI/UX Designer</span><span>Drag the stickers · Click empty space to stamp</span></div>
+<script>
+{
+const desk = document.getElementById('desk');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SHAPES = {
+  star:c => `<svg viewBox="0 0 100 100"><path d="M50 4l13 30 32 3-24 21 7 32-28-17-28 17 7-32L5 37l32-3z" fill="${c}" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></svg>`,
+  heart:c => `<svg viewBox="0 0 100 90"><path d="M50 84C20 62 4 46 4 27 4 13 15 4 28 4c9 0 17 5 22 13C55 9 63 4 72 4c13 0 24 9 24 23 0 19-16 35-46 57z" fill="${c}" stroke="#141414" stroke-width="3"/></svg>`,
+  squig:c => `<svg viewBox="0 0 140 50"><path d="M8 30c12-22 22-22 32 0s20 22 30 0 20-22 30 0 20 22 32 0" fill="none" stroke="#141414" stroke-width="18" stroke-linecap="round"/><path d="M8 30c12-22 22-22 32 0s20 22 30 0 20-22 30 0 20 22 32 0" fill="none" stroke="${c}" stroke-width="12" stroke-linecap="round"/></svg>`,
+  flower:c => `<svg viewBox="0 0 100 100"><g stroke="#141414" stroke-width="3" fill="${c}">${[0,60,120,180,240,300].map(a => `<circle cx="${50+26*Math.cos(a*Math.PI/180)}" cy="${50+26*Math.sin(a*Math.PI/180)}" r="20"/>`).join('')}</g><circle cx="50" cy="50" r="16" fill="#ffbf1f" stroke="#141414" stroke-width="3"/></svg>`,
+  smile:c => `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="${c}" stroke="#141414" stroke-width="3"/><circle cx="36" cy="40" r="6" fill="#141414"/><circle cx="64" cy="40" r="6" fill="#141414"/><path d="M30 60q20 22 40 0" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round"/></svg>`,
+  arrow:c => `<svg viewBox="0 0 100 100"><path d="M20 10v66l16-14 12 28 12-6-12-27h22z" fill="${c}" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></svg>`
+};
+const COLS = ['#ff4f8e','#ffbf1f','#1f3cff','#1fd1a0','#ff7a1f','#a58bff'];
+const ITEMS = [
+  {k:'photo', src:'photo/oneai-cover.webp', t:'One-AI', x:.08, y:.16, r:-6},
+  {k:'photo', src:'photo/choinori-cover.webp', t:'ちょいのり', x:.76, y:.12, r:5},
+  {k:'photo', src:'photo/happyfuku-cover.webp', t:'HAPPY FUKU', x:.04, y:.6, r:4},
+  {k:'photo', src:'photo/wefamily-01.webp', t:'ウィ!ファミリー', x:.8, y:.58, r:-5},
+  {k:'photo', src:'photo/hangame-cover.webp', t:'Hangame', x:.58, y:.7, r:3},
+  {k:'shape', s:'star', c:'#ffbf1f', x:.3, y:.1, r:-10},
+  {k:'shape', s:'heart', c:'#ff4f8e', x:.62, y:.08, r:12},
+  {k:'shape', s:'squig', c:'#1fd1a0', x:.24, y:.78, r:-6},
+  {k:'shape', s:'smile', c:'#ffbf1f', x:.9, y:.38, r:8},
+  {k:'shape', s:'flower', c:'#a58bff', x:.15, y:.42, r:0},
+  {k:'shape', s:'arrow', c:'#ff7a1f', x:.52, y:.84, r:-14},
+  {k:'label', t:'UI/UX', bg:'#1f3cff', fg:'#fff', x:.38, y:.2, r:-4},
+  {k:'label', t:'Brand', bg:'#ff4f8e', fg:'#fff', x:.66, y:.3, r:6},
+  {k:'label', t:'Web & Service', bg:'#ffbf1f', fg:'#141414', x:.36, y:.76, r:3}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let z = 10;
+function makeEl(it){
+  const el = document.createElement('div');
+  if (it.k === 'photo'){ el.className = 'st photo tape'; el.innerHTML = `<img src="${esc(it.src)}" alt=""><b>${esc(it.t)}</b>`; }
+  else if (it.k === 'shape'){ el.className = 'st shape'; el.innerHTML = SHAPES[it.s](it.c); }
+  else { el.className = 'st label'; el.textContent = it.t; el.style.background = it.bg; el.style.color = it.fg; }
+  const s = {el, x:it.x*innerWidth, y:it.y*innerHeight, r:it.r, vx:0, vy:0, vr:0, tr:it.r, drag:false};
+  el.style.zIndex = z++;
+  desk.appendChild(el);
+  el.addEventListener('pointerdown', e => {
+    e.stopPropagation(); el.setPointerCapture(e.pointerId);
+    s.drag = true; s.ox = e.clientX - s.x; s.oy = e.clientY - s.y; s.lx = e.clientX; s.ly = e.clientY;
+    el.style.zIndex = z++; el.classList.add('lift');
+  });
+  el.addEventListener('pointermove', e => {
+    if (!s.drag) return;
+    s.vx = e.clientX - s.lx; s.vy = e.clientY - s.ly; s.lx = e.clientX; s.ly = e.clientY;
+    s.x = e.clientX - s.ox; s.y = e.clientY - s.oy; s.tr = Math.max(-25, Math.min(25, s.vx * 1.2));
+  });
+  const up = () => { if (!s.drag) return; s.drag = false; el.classList.remove('lift'); s.tr = (Math.random() - .5) * 16; };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  return s;
+}
+const sts = ITEMS.map(makeEl);
+let si = 0;
+desk.parentElement.addEventListener('pointerdown', e => {
+  const keys = Object.keys(SHAPES), it = {k:'shape', s:keys[si % keys.length], c:COLS[si % COLS.length], x:0, y:0, r:(Math.random()-.5)*30}; si++;
+  const s = makeEl(it); const b = s.el.getBoundingClientRect();
+  s.x = e.clientX - b.width/2; s.y = e.clientY - b.height/2;
+  if (!reduce){ s.el.animate([{scale:0}, {scale:1.15}, {scale:1}], {duration:420, easing:'cubic-bezier(.3,1.6,.5,1)'}); }
+  sts.push(s); if (sts.length > 40){ const o = sts.splice(ITEMS.length, 1)[0]; o.el.remove(); }
+});
+(function loop(){
+  for (const s of sts){
+    if (!s.drag){ s.vx *= .88; s.vy *= .88; s.x += s.vx; s.y += s.vy;
+      const b = s.el.offsetWidth, h = s.el.offsetHeight;
+      s.x = Math.max(-b*.3, Math.min(innerWidth - b*.7, s.x)); s.y = Math.max(-h*.3, Math.min(innerHeight - h*.7, s.y)); }
+    s.r += (s.tr - s.r) * .15;
+    s.el.style.transform = `translate(${s.x}px,${s.y}px) rotate(${s.r}deg)`;
+  }
+  requestAnimationFrame(loop);
+})();
+}
+</script>
+</body></html>

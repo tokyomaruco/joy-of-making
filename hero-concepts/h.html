@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>H — Shape Grid</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#141414;font-family:Unbounded,system-ui,sans-serif}
+#g{position:fixed;inset:0;display:grid;gap:0}
+.c{position:relative;overflow:hidden;perspective:600px}
+.c i{position:absolute;inset:0;display:block;transition:transform .55s cubic-bezier(.3,1.4,.5,1),background .3s}
+.c i::after{content:"";position:absolute;inset:14%;background:var(--f);transition:border-radius .5s cubic-bezier(.3,1.4,.5,1),clip-path .5s,transform .5s cubic-bezier(.3,1.4,.5,1)}
+.s0::after{border-radius:50%}
+.s1::after{border-radius:100% 0 0 0;inset:0!important}
+.s2::after{border-radius:0 0 100% 0;inset:0!important}
+.s3::after{clip-path:polygon(0 100%,50% 0,100% 100%)}
+.s4::after{border-radius:50% 50% 0 0;inset:25% 0 0!important}
+.s5::after{border-radius:22%}
+.s6::after{border-radius:50%;inset:30%!important}
+.s7::after{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.panel{position:fixed;left:50%;top:50%;translate:-50% -50%;width:min(86vw,900px);padding:clamp(28px,5vw,64px);background:#f4f1ea;color:#141414;border-radius:28px;box-shadow:0 30px 80px #0006;pointer-events:none}
+h1{margin:0;font-size:clamp(40px,7.4vw,112px);line-height:.95;font-weight:900;letter-spacing:-.03em;color:#1f3cff}
+.sub{margin:clamp(14px,2.5vh,26px) 0 0;font-size:clamp(15px,1.6vw,24px);font-weight:400}
+.top{position:fixed;left:24px;top:20px;font-weight:900;font-size:24px;color:#fff;mix-blend-mode:difference;z-index:3}
+.meta{position:fixed;left:24px;right:24px;bottom:18px;display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#fff;mix-blend-mode:difference;flex-wrap:wrap;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.c i,.c i::after{transition:none}}
+</style>
+</head><body>
+<div id="g"></div>
+<div class="top">D.</div>
+<div class="panel"><h1>The Joy<br>of Making</h1><p class="sub">I follow my curiosity and see what I can make.</p></div>
+<div class="meta"><span>UI/UX Designer</span><span>Move over the grid · Click to remix</span></div>
+<script>
+{
+const g = document.getElementById('g');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PAL = ['#1f3cff','#ff4f8e','#ffbf1f','#ff7a1f','#1fd1a0','#a58bff','#f4f1ea','#141414'];
+let cells = [], cols = 0, rows = 0;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function paint(c){
+  let bg = pick(PAL), fg = pick(PAL); while (fg === bg) fg = pick(PAL);
+  c.i.className = 's' + Math.floor(Math.random() * 8);
+  c.i.style.background = bg; c.i.style.setProperty('--f', fg);
+  c.rot = (c.rot || 0) + pick([90, 180, -90]);
+  c.i.style.transform = `rotate(${c.rot}deg)`;
+}
+function build(){
+  const s = innerWidth < 700 ? 64 : 96;
+  cols = Math.ceil(innerWidth / s); rows = Math.ceil(innerHeight / s);
+  g.style.gridTemplateColumns = `repeat(${cols},1fr)`; g.style.gridTemplateRows = `repeat(${rows},1fr)`;
+  g.innerHTML = ''; cells = [];
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){
+    const d = document.createElement('div'); d.className = 'c'; const i = document.createElement('i'); d.appendChild(i); g.appendChild(d);
+    const c = {d, i, x, y, t:0, rot:pick([0,90,180,270])}; paint(c); cells.push(c);
+  }
+}
+build(); addEventListener('resize', () => { clearTimeout(build.t); build.t = setTimeout(build, 200); });
+let last = 0;
+addEventListener('pointermove', e => {
+  const now = performance.now();
+  const cw = innerWidth / cols, ch = innerHeight / rows, cx = e.clientX / cw, cy = e.clientY / ch;
+  for (const c of cells){
+    const d = Math.hypot(c.x + .5 - cx, c.y + .5 - cy);
+    if (d < 1.6 && now - c.t > 500){ c.t = now; paint(c); }
+  }
+  last = now;
+});
+addEventListener('pointerdown', e => {
+  const cw = innerWidth / cols, ch = innerHeight / rows, cx = e.clientX / cw, cy = e.clientY / ch;
+  cells.forEach(c => { const d = Math.hypot(c.x - cx, c.y - cy); setTimeout(() => paint(c), reduce ? 0 : d * 45); });
+});
+if (!reduce) setInterval(() => { if (performance.now() - last > 1500) for (let k = 0; k < 3; k++) paint(pick(cells)); }, 260);
+}
+</script>
+</body></html>

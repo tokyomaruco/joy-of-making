@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E — Your assets</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1f3cff;--ink:#fff}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Unbounded,system-ui,sans-serif;cursor:none;transition:background .4s,color .4s}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.top{position:fixed;left:6vw;top:22px;font-weight:900;font-size:22px;z-index:3}
+.meta{position:fixed;left:6vw;right:6vw;bottom:24px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;font-weight:500;z-index:3;flex-wrap:wrap;pointer-events:none}
+.bgs{display:flex;gap:6px;pointer-events:auto}
+.bgs button{font:500 13px/1 Unbounded,sans-serif;height:38px;padding:0 14px;border-radius:19px;border:2px solid currentColor;background:transparent;color:inherit;cursor:none}
+.bgs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-size:14px;z-index:4;pointer-events:none;transition:opacity .4s}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#fff;mix-blend-mode:difference;z-index:6;pointer-events:none;transition:width .25s,height .25s,margin .25s}
+#cur.big{width:80px;height:80px;margin:-40px 0 0 -40px}
+@media (hover:none){#cur{display:none}html,body,.bgs button{cursor:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div class="top">D.</div>
+<div id="load">Loading your 3D assets…</div>
+<div class="meta">
+  <div class="bgs" id="bgs"><button data-b="blue" aria-pressed="true">Blue</button><button data-b="white">White</button></div>
+  <span>Move to push · Click to make</span>
+</div>
+<div id="cur"></div>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {RoundedBoxGeometry as RB} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const THEMES = {blue:{bg:'#1f3cff', ink:'#ffffff'}, white:{bg:'#f4f3f1', ink:'#1f3cff'}};
+let theme = 'blue';
+
+const r = new THREE.WebGLRenderer({antialias:true});
+r.setPixelRatio(Math.min(devicePixelRatio, 2));
+r.setSize(innerWidth, innerHeight);
+r.toneMapping = THREE.ACESFilmicToneMapping;
+r.toneMappingExposure = 1.05;
+document.body.prepend(r.domElement);
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(35, innerWidth/innerHeight, .1, 100);
+cam.position.z = 18;
+scene.add(new THREE.HemisphereLight('#ffffff', '#7a6cff', 1));
+const key = new THREE.DirectionalLight('#fff4e6', 1.6); key.position.set(-4, 6, 8); scene.add(key);
+let H = Math.tan(THREE.MathUtils.degToRad(17.5)) * 18, W = H * cam.aspect;
+
+/* ---- title drawn into the scene, so the jelly refracts it ---- */
+const tc = document.createElement('canvas'), tx = tc.getContext('2d');
+const tex = new THREE.CanvasTexture(tc); tex.colorSpace = THREE.SRGBColorSpace;
+const plane = new THREE.Mesh(new THREE.PlaneGeometry(1,1), new THREE.MeshBasicMaterial({map:tex, toneMapped:false}));
+plane.position.z = -4; scene.add(plane);
+function drawTitle(){
+  const d = 18 + 4, ph = 2 * Math.tan(THREE.MathUtils.degToRad(17.5)) * d, pw = ph * cam.aspect;
+  plane.scale.set(pw, ph, 1);
+  const h = 1400, w = Math.round(h * cam.aspect); tc.width = w; tc.height = h;
+  const th = THEMES[theme];
+  tx.fillStyle = th.bg; tx.fillRect(0, 0, w, h);
+  tx.fillStyle = th.ink; tx.textBaseline = 'alphabetic';
+  let fs = Math.min(w * .13, 230 * h / innerHeight);
+  tx.font = `900 ${fs}px Unbounded, sans-serif`;
+  const maxW = w * .88; const mw = Math.max(tx.measureText('The Joy').width, tx.measureText('of Making').width);
+  if (mw > maxW){ fs *= maxW / mw; tx.font = `900 ${fs}px Unbounded, sans-serif`; }
+  const x = w * .06, lh = fs * .98, y0 = h/2 - lh*.1;
+  tx.fillText('The Joy', x, y0); tx.fillText('of Making', x, y0 + lh);
+  tex.needsUpdate = true;
+  scene.background = new THREE.Color(th.bg);
+}
+
+/* ---- your GLB assets ---- */
+const TIME = {value:0}, PI = Math.PI, V = (x,y,z=0) => new THREE.Vector3(x,y,z);
+const FILES = [['butter-mascot',2.3],['yellow-star',1.7],['lilac-wedge',1.6],['pink-cylinder',1.5],['coral-mascot',2.3],['mint-hexagon',1.6],['orange-tunnel-block',1.5],['lavender-stairs',1.6]];
+const TPL = [], JELLY = [];
+const loader = new GLTFLoader();
+function prep(root, size){
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    const m = o.material;
+    if (m && m.transmission > 0){ m.thickness = m.thickness || .9; m.roughness = Math.max(m.roughness, .28); m.attenuationColor = m.color.clone(); m.attenuationDistance = 2.4; JELLY.push(m); }
+    if (m && /plush/i.test(m.name)){ m.sheen = .25; m.sheenRoughness = .8; m.sheenColor = new THREE.Color('#ffffff'); }
+  });
+  const box = new THREE.Box3().setFromObject(root), c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
+  root.position.sub(c);
+  const g = new THREE.Group(); g.add(root); g.userData.k = size / Math.max(sz.x, sz.y, sz.z);
+  return g;
+}
+const b64 = t => { const bin = atob(t.trim()), u = new Uint8Array(bin.length); for (let i=0;i<bin.length;i++) u[i] = bin.charCodeAt(i); return u.buffer; };
+const fails = [];
+const loadAll = () => Promise.all(FILES.map(([f, size]) => fetch(`models/${f}.txt`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+  .then(txt => new Promise((res, rej) => loader.parse(b64(txt), '', gl => res(prep(gl.scene, size)), rej)))
+  .catch(err => { fails.push(f + ': ' + (err && err.message || err)); return null; })))
+  .then(list => list.forEach(t => t && TPL.push(t)));
+
+/* ---- bodies & physics ---- */
+const bodies = [], rnd = (a,b) => a + Math.random()*(b-a);
+let k = 0;
+function make(x, y, burst, delay=0){
+  const tpl = TPL[k++ % TPL.length], g = tpl.clone(true), s = tpl.userData.k * rnd(.9, 1.1);
+  g.position.set(x, y, rnd(-1.5, 2.5));
+  const base = new THREE.Euler(rnd(-.4,.4), rnd(-.5,.5), rnd(-.6,.6));
+  g.rotation.copy(base); g.scale.setScalar(0); scene.add(g);
+  bodies.push({g, s, base, grow:-delay, ph:rnd(0,6),
+    home:V(burst ? x + rnd(-2,2) : x, burst ? y + rnd(-2,2) : y, g.position.z),
+    v:V(burst ? rnd(-.4,.4) : 0, burst ? rnd(-.4,.4) : 0), rv:V(0,0,0)});
+  if (bodies.length > 24){ const o = bodies.shift(); scene.remove(o.g); }
+}
+
+const mouse = new THREE.Vector2(9999, 9999), cur = document.getElementById('cur');
+let cx = innerWidth/2, cy = innerHeight/2, tx0 = cx, ty0 = cy;
+const toWorld = e => [(e.clientX/innerWidth*2-1) * W, -(e.clientY/innerHeight*2-1) * H];
+addEventListener('pointermove', e => { tx0 = e.clientX; ty0 = e.clientY; mouse.set(...toWorld(e)); });
+addEventListener('pointerleave', () => mouse.set(9999, 9999));
+addEventListener('pointerdown', e => { if (e.target.closest('.bgs')) return; const [x, y] = toWorld(e); for (let i=0;i<2;i++) make(x, y, true, i*.1); });
+addEventListener('resize', () => { cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix(); r.setSize(innerWidth, innerHeight); W = H * cam.aspect; drawTitle(); });
+document.getElementById('bgs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; theme = b.dataset.b;
+  document.querySelectorAll('.bgs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.documentElement.style.setProperty('--bg', THEMES[theme].bg); document.documentElement.style.setProperty('--ink', THEMES[theme].ink);
+  for (const m of JELLY) m.transmission = theme === 'blue' ? .55 : .9;
+  drawTitle();
+});
+
+const tmp = V(0,0), clock = new THREE.Clock();
+function tick(){
+  const t = clock.getElapsedTime(); TIME.value = t;
+  cx += (tx0-cx)*.2; cy += (ty0-cy)*.2; cur.style.transform = `translate(${cx}px,${cy}px)`;
+  let near = false;
+  for (const b of bodies){
+    const p = b.g.position, rot = b.g.rotation;
+    tmp.copy(b.home);
+    if (!reduce){ tmp.y += Math.sin(t*.6 + b.ph)*.35; tmp.x += Math.cos(t*.4 + b.ph)*.2; }
+    b.v.addScaledVector(tmp.sub(p), .018);
+    const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy), R = 3.4;
+    if (d < R){ const f = (R-d)/R * .55; b.v.x += dx/(d||1)*f; b.v.y += dy/(d||1)*f; b.rv.x -= dy/(d||1)*f*.05; b.rv.y += dx/(d||1)*f*.05; near = near || d < 1.6; }
+    b.v.multiplyScalar(.88); p.add(b.v);
+    const sway = reduce ? 0 : Math.sin(t*.8 + b.ph)*.15;
+    b.rv.x += (b.base.x + sway - rot.x)*.01; b.rv.y += (b.base.y - sway - rot.y)*.01; b.rv.z += (b.base.z - rot.z)*.01;
+    b.rv.multiplyScalar(.94); rot.x += b.rv.x; rot.y += b.rv.y; rot.z += b.rv.z;
+    if (b.grow < 1){ b.grow = Math.min(1, b.grow + .05); const g = Math.max(0, b.grow), e = 1 - Math.pow(1-g, 3); b.g.scale.setScalar(b.s * e * (1 + Math.sin(g*PI)*.25)); }
+  }
+  cur.classList.toggle('big', near);
+  r.render(scene, cam);
+  requestAnimationFrame(tick);
+}
+
+(document.fonts ? Promise.race([document.fonts.load('900 100px Unbounded'), new Promise(res => setTimeout(res, 2500))]) : Promise.resolve()).then(() => {
+  return loadAll();
+}).then(() => {
+  drawTitle();
+  for (const m of JELLY) m.transmission = theme === 'blue' ? .55 : .9;
+  const N = TPL.length;
+  if (!N){ const l = document.getElementById('load'); l.textContent = 'Could not load the assets — ' + fails.join(' / '); return; }
+  for (let i=0;i<N;i++) make(rnd(-W*.9, W*.9), rnd(-H*.85, H*.85), false, i*.06);
+  document.getElementById('load').style.opacity = 0;
+  tick();
+});
+</script>
+</body></html>

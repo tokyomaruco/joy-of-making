@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B — Paint</title>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#fff;font-family:Anybody,system-ui,sans-serif;cursor:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.t{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;pointer-events:none;color:#fff;mix-blend-mode:difference}
+h1{margin:0;font-size:clamp(56px,13.5vw,240px);line-height:.84;font-weight:900;font-stretch:70%;letter-spacing:-.02em;text-transform:uppercase}
+h1 span{display:block}
+.top,.meta{position:fixed;left:6vw;right:6vw;color:#fff;mix-blend-mode:difference;pointer-events:none;font-weight:600}
+.top{top:24px;font-size:16px;font-weight:800;letter-spacing:.02em}
+.meta{bottom:28px;display:flex;justify-content:space-between;gap:16px;font-size:14px;flex-wrap:wrap}
+#cur{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid #111;pointer-events:none;transition:background .2s}
+@media (hover:none){#cur{display:none}}
+</style>
+</head><body>
+<canvas id="c"></canvas>
+<div class="top">D.</div>
+<div class="t"><h1><span>The Joy</span><span>of Making</span></h1></div>
+<div class="meta"><span>UI/UX Designer</span><span>Draw anywhere · Click to stamp</span></div>
+<div id="cur"></div>
+<script>
+{
+const c = document.getElementById('c'), x = c.getContext('2d'), cur = document.getElementById('cur');
+const PAL = ['#1f3cff','#ff5a1f','#ff3d8b','#ffd400','#e8302a','#111111'];
+const LIFE = 3800, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let dpr = 1, ci = 0, strokes = [], stamps = [], cur0 = null, last = null, lastMove = 0, down = false;
+
+function size(){ dpr = Math.min(devicePixelRatio, 2); c.width = innerWidth*dpr; c.height = innerHeight*dpr; }
+size(); addEventListener('resize', size);
+
+function newStroke(){ ci = (ci+1) % PAL.length; cur0 = {c:PAL[ci], pts:[], born:performance.now()}; strokes.push(cur0); cur.style.background = PAL[ci]; }
+function add(px, py, now){
+  if (!cur0 || now - cur0.born > 1400) { newStroke(); last = null; }
+  const sp = last ? Math.hypot(px-last.x, py-last.y) : 0;
+  if (last && sp < 2) return;
+  const w = (22 + Math.min(sp, 70)*1.3) * (down ? 1.7 : 1);
+  cur0.pts.push({x:px, y:py, t:now, w});
+  last = {x:px, y:py};
+}
+addEventListener('pointermove', e => {
+  const now = performance.now(); lastMove = now;
+  cur.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
+  add(e.clientX, e.clientY, now);
+});
+addEventListener('pointerdown', e => {
+  down = true; lastMove = performance.now();
+  stamps.push({x:e.clientX, y:e.clientY, c:PAL[(ci+2) % PAL.length], t:performance.now(), k:Math.floor(Math.random()*3)});
+});
+addEventListener('pointerup', () => down = false);
+
+function auto(now){
+  const t = now/1000, w = innerWidth, h = innerHeight;
+  add(w/2 + Math.sin(t*1.1)*w*.38 + Math.sin(t*2.7)*40, h/2 + Math.sin(t*1.7+1)*h*.32, now);
+}
+function shape(s, now){
+  const a = (now - s.t)/1600; if (a > 1) return false;
+  const e = 1 - Math.pow(1 - Math.min(a*3, 1), 3), R = 90*e*(1 - Math.max(0, a-.6)/.4);
+  x.fillStyle = s.c; x.beginPath();
+  if (s.k === 0) x.arc(s.x, s.y, R, 0, 7);
+  else if (s.k === 1) { x.save(); x.translate(s.x, s.y); x.rotate(a*2); x.rect(-R*.8, -R*.8, R*1.6, R*1.6); x.restore(); }
+  else for (let i=0;i<10;i++){ const r = i%2 ? R*.45 : R, an = i*Math.PI/5 - Math.PI/2 + a; x.lineTo(s.x + Math.cos(an)*r, s.y + Math.sin(an)*r); }
+  x.fill(); return true;
+}
+function frame(now){
+  if (now - lastMove > 2500 && !reduce) auto(now);
+  x.setTransform(dpr,0,0,dpr,0,0);
+  x.clearRect(0, 0, innerWidth, innerHeight);
+  x.lineCap = 'round'; x.lineJoin = 'round';
+  strokes = strokes.filter(s => { s.pts = s.pts.filter(p => now - p.t < LIFE); return s.pts.length || s === cur0; });
+  for (const s of strokes){
+    x.strokeStyle = s.c;
+    for (let i=1;i<s.pts.length;i++){
+      const a = s.pts[i-1], b = s.pts[i], k = 1 - (now - b.t)/LIFE;
+      x.lineWidth = Math.max(.5, b.w * Math.pow(k, .6));
+      x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
+    }
+  }
+  stamps = stamps.filter(s => shape(s, now));
+  requestAnimationFrame(frame);
+}
+newStroke(); requestAnimationFrame(frame);
+}
+</script>
+</body></html>
