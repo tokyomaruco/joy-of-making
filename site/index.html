@@ -478,18 +478,30 @@ function cluster(cx, cy, s){
 function layout(){
   dpr = Math.min(devicePixelRatio, 2); W = hero.clientWidth; H = hero.clientHeight; cv.width = W*dpr; cv.height = H*dpr;
   const u = Math.min(W, H), mob = W < 700;
-  groups = [
-    cluster(W*(mob ? .3 : .2), H*.2, u*(mob ? .16 : .13)),
-    cluster(W*(mob ? .78 : .85), H*(mob ? .36 : .4), u*(mob ? .12 : .11)),
-  ];
-  shoreY = H - u*(mob ? .07 : .06);
+  const lift = 40;
+  shoreY = H - u*(mob ? .07 : .06) - lift;
   const shore = [], n = Math.ceil(W / (u*.13)) + 2;
   for (let i = 0; i < n; i++){ const t = i/(n-1); shore.push(C(-u*.06 + t*(W + u*.12), shoreY + Math.sin(t*9.4)*u*.015, u*(.075 + .03*((i*7)%3)))); }
-  groups.push(shore);
+  groups = [shore];
   /* centre the title block in the open blue sky between the nav and the cloud shore */
-  const tEl = hero.querySelector('.t'); if (tEl) tEl.style.padding = `64px var(--pad) ${Math.round(u*(mob ? .2 : .19))}px`;
+  const tEl = hero.querySelector('.t'); if (tEl) tEl.style.padding = `64px var(--pad) ${Math.round(u*(mob ? .2 : .19) + lift)}px`;
+  /* clouds float in the free sky: nudge each one until it clears the title block */
+  const hb = hero.getBoundingClientRect(), box = {l:W, t:H, r:0, b:0};
+  if (tEl) for (const el of tEl.children){ const r = el.getBoundingClientRect(); box.l = Math.min(box.l, r.left - hb.left); box.r = Math.max(box.r, r.right - hb.left); box.t = Math.min(box.t, r.top - hb.top); box.b = Math.max(box.b, r.bottom - hb.top); }
+  const pad = 28, clear = (cx, cy, sz) => cx + sz*1.35 < box.l - pad || cx - sz*1.35 > box.r + pad || cy + sz*.85 < box.t - pad || cy - sz*.9 > box.b + pad;
+  function place(cx, cy, sz, side){
+    if (clear(cx, cy, sz)) return [cx, cy];
+    const sx = side < 0 ? box.l - pad - sz*1.35 : box.r + pad + sz*1.35;
+    if (sx - sz*1.3 > 0 && sx + sz*1.3 < W) return [sx, cy];
+    const top = box.t - pad - sz*.85; if (top - sz*.9 > 70) return [cx, top];
+    return [cx, Math.min(shoreY - sz*1.2, box.b + pad + sz*.9)];
+  }
+  const s1 = u*(mob ? .16 : .13), s2 = u*(mob ? .12 : .11);
+  const p1 = place(W*(mob ? .3 : .2), H*.2, s1, -1), p2 = place(W*(mob ? .8 : .86), H*(mob ? .36 : .5), s2, 1);
+  groups.unshift(cluster(p1[0], p1[1], s1), cluster(p2[0], p2[1], s2));
 }
 layout(); addEventListener('resize', layout);
+document.fonts && document.fonts.ready.then(layout);
 
 /* film grain, site-wide */
 (function(){
@@ -523,7 +535,7 @@ function frame(now){
   x.fillStyle = BLUE; x.fillRect(0, 0, W, H);
   x.fillStyle = WHITE;
   groups.forEach((g, gi) => {
-    const drift = gi < 2 && !reduce ? Math.sin(t*.35 + gi*2)*14 : 0;
+    const drift = gi < groups.length - 1 && !reduce ? Math.sin(t*.35 + gi*2)*10 : 0;
     x.beginPath();
     for (const c of g){
       const cx0 = c.x + drift, d = Math.hypot(cx0 - mx, c.y - my), push = Math.max(0, 1 - d/(c.r*1.6));
@@ -532,7 +544,7 @@ function frame(now){
       const ox = (cx0 - mx)/(d || 1)*c.dent*30, oy = (c.y - my)/(d || 1)*c.dent*30;
       x.moveTo(cx0 + ox + r, c.y + oy); x.arc(cx0 + ox, c.y + oy, r, 0, Math.PI*2);
     }
-    if (gi === 2){ x.rect(0, shoreY, W, H - shoreY + 2); }
+    if (gi === groups.length - 1){ x.rect(0, shoreY, W, H - shoreY + 2); }
     x.fill();
   });
   for (const p of puffs){
