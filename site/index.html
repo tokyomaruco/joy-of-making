@@ -65,7 +65,10 @@ section,#chapters{position:relative;z-index:1}
 /* film grain lives inside each section, under the gallery images */
 section::after,.detail::after,.pin::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain);background-size:256px 256px;background-position:var(--gx,0) var(--gy,0);opacity:.16;mix-blend-mode:overlay;z-index:0}
 .detail::after{position:fixed}
-.hero::after{z-index:2}
+.hero::after{z-index:2;opacity:.16}
+.chap::after{display:none}
+#about,#contact{--go:.02}
+section:not(.hero)::after,.pin::after,.detail::after{opacity:var(--go,.035)}
 .img,.dgal figure,.track{position:relative;z-index:1}
 .pin{z-index:1;position:relative}
 
