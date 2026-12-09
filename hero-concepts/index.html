@@ -29,6 +29,7 @@ iframe{display:block;width:100%;height:calc(100vh - 64px);border:0;background:#f
     <button role="tab" data-k="g">G · Sticker Desk</button>
     <button role="tab" data-k="h">H · Shape Grid</button>
     <button role="tab" data-k="i">I · Falling Friends</button>
+    <button role="tab" data-k="j">J · Soft Puffs</button>
   </div>
   <div class="desc" id="desc"></div>
 </div>
@@ -39,6 +40,7 @@ const D = {
   a: '토스 스타일의 말랑한 3D Joy Shapes(별·하트·스퀴글·무지개·스마일 등)가 커서를 피해 튕겨 다니고, 클릭하면 새 파츠가 "만들어져요" — Three.js.',
   b: '커서가 붓이 돼요. 지나간 자리에 비비드 컬러 선이 그려지고, 그 위로 타이틀 색이 반전돼요. 클릭하면 스탬프, 가만히 두면 혼자 그려요 — Canvas.',
   d: '반투명 젤리 파츠와 털이 보송한 퍼 파츠를 섞은 버전. 젤리가 뒤의 타이틀을 굴절시켜 보여줘요. 아래 버튼으로 배경을 파랑/화이트로 바꿔 비교할 수 있어요 — Three.js (투과 재질 + 셸 퍼).',
+  j: '레퍼런스(플랫 블루 + 흰 구름, 필름 그레인, 기울어진 굵은 타이포, 모노 서체)를 참고한 2D 버전. 가장자리의 흰 구름 덩어리가 숨 쉬듯 부풀고 커서를 대면 움푹 들어가요. 외곽선 캐릭터가 둥실거리며 커서를 쳐다보고, 클릭하면 작은 퍼프가 피어올라요 — Canvas 2D.',
   i: '귀여운 오리지널 캐릭터들이 위에서 떨어져 바닥에 쌓여요. 클릭하면 한 명씩 더 떨어지고, 잡아서 던질 수 있어요. 세게 부딪히면 > < 표정, 커서를 눈으로 따라보고 가끔 눈을 깜빡여요 — 2D 물리(Matter.js).',
   f: '3D 없이 셰이더로 만든 액체 컬러. 비비드 컬러 방울들이 녹아 섞이며 떠다니고, 커서가 휘저어요. 클릭하면 새 색이 떨어져요. 타이틀은 색에 따라 자동 반전 — WebGL 셰이더(가벼움).',
   g: '작업 책상 콘셉트. 작품 사진과 별·하트·스마일 스티커, 카테고리 라벨이 흩어져 있고 직접 드래그해서 옮길 수 있어요. 빈 곳을 클릭하면 스티커가 찍혀요 — DOM만 사용.',
@@ -54,7 +56,7 @@ function show(k){
   if (location.hash !== '#' + k) history.replaceState(null, '', '#' + k);
 }
 tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.k)));
-addEventListener('keydown', e => { if (e.target === document.body && 'abcdefghi'.includes(e.key)) show(e.key); });
+addEventListener('keydown', e => { if (e.target === document.body && 'abcdefghij'.includes(e.key)) show(e.key); });
 show(location.hash.slice(1));
 }
 </script>
