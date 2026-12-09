@@ -497,7 +497,7 @@ function layout(){
     return [cx, Math.min(shoreY - sz*1.2, box.b + pad + sz*.9)];
   }
   const s1 = u*(mob ? .16 : .13), s2 = u*(mob ? .12 : .11);
-  const p1 = place(W*(mob ? .3 : .2), H*.2, s1, -1), p2 = place(W*(mob ? .8 : .86), H*(mob ? .36 : .5), s2, 1);
+  const p1 = place(W*(mob ? .3 : .2), Math.max(s1*.9 + 10, H*(mob ? .14 : .12)), s1, -1), p2 = place(W*(mob ? .8 : .86), H*(mob ? .36 : .5), s2, 1);
   groups.unshift(cluster(p1[0], p1[1], s1), cluster(p2[0], p2[1], s2));
 }
 layout(); addEventListener('resize', layout);
