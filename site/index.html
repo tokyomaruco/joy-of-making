@@ -276,7 +276,7 @@ const CH = [
      role:{en:'Site design (PC / SP)', ja:'サイトデザイン（PC / SP）'}, tools:'Sketch, Photoshop, Illustrator',
      desc:{en:"A landing page introducing NHN Techorus' AWS infrastructure services for game studios.",
            ja:'NHN テコラスによる、ゲームインフラAWSの紹介LPです。'},
-     imgs:[['aws-cover','#00000000'],['aws-01','#00000000'],['aws-02','#00000000']]},
+     imgs:[['aws-cover','#00000000'],['aws-01','#00000000']]},
     {id:'hangame', t:'Hangame Renewal', year:'2019', type:'Game portal renewal (SP)', card:['hangame-cover','cover'],
      role:{en:'Renewal design (SP, part of PC)', ja:'リニューアルデザイン（SP・一部PC）'}, tools:'Sketch, Photoshop, Illustrator',
      desc:{en:'Renewed Hangame for a crowd of heavy users, so the goal was simple: make it easier without making it feel foreign. The PC site people squinted at on their phones became a real smartphone version, and users told us it was much easier to use.',
@@ -293,7 +293,7 @@ const CH = [
      role:{en:'Branding, site design (SP / PC), packaging', ja:'全体ブランディング・サイトデザイン・パッケージ'}, tools:'Sketch, Photoshop, Illustrator',
      desc:{en:'A year-end company event called HAPPY FUKU. The red daruma, a charm for a safe and happy home, became the logo: a small wish for good fortune in the middle of the pandemic. I designed everything, from the symbols, bag and box to the dorayaki, the scratch-card characters and the landing page.',
            ja:'年末の社内イベント「HAPPY福」。年末年始の雰囲気を和風のイメージで表現しました。赤いだるまには家内安全の意味があり、コロナ禍の中で皆さんに福を届けたい気持ちを込めてロゴに。シンボルから箱、どら焼き、スクラッチカードのキャラクター、LPまで全体を担当しました。'},
-     imgs:[['happyfuku-cover','#00000000'],['happyfuku-01','#00000000'],['happyfuku-02','#00000000']]},
+     imgs:[['happyfuku-cover','#00000000'],['happyfuku-01','#00000000'],['happyfuku-02','#00000000'],['happyfuku-03','#00000000']]},
     {id:'wefamily', t:'ウィ!ファミリー', year:'2019', type:'Event identity + characters', card:['wefamily-cover','cover'],
      role:{en:'Branding and design', ja:'全体ブランディング＆デザイン'}, tools:'Photoshop, Illustrator',
      desc:{en:"NHN's once-a-year family day, themed 'time travel'. Everything got a Showa-era twist: the logo, the characters and a whole shelf of retro signs and snack-style goods.",
@@ -303,7 +303,7 @@ const CH = [
      role:{en:'Poster design', ja:'ポスターデザイン'}, tools:'Sketch, Photoshop, Illustrator',
      desc:{en:'Posters for company events, including a Korean class and a referral campaign.',
            ja:'社内で行うイベントのポスターを制作しました。'},
-     imgs:[['poster-cover','#00000000'],['poster-01','#00000000'],['poster-02','#00000000']]},
+     imgs:[['poster-cover','#00000000'],['poster-01','#00000000']]},
     {id:'lastmtg', t:'LAST MTG 2019', year:'2019', type:'Event identity', card:['lastmtg-cover','cover'],
      role:{en:'Concept and branding', ja:'全体コンセプト・ブランディング'}, tools:'Photoshop, Illustrator',
      desc:{en:'The year-end NHN group meeting. I set the overall concept and built the logo by turning the English title into a set of geometric symbols.',
@@ -323,7 +323,7 @@ document.getElementById('chapters').innerHTML = CH.map(c => `
     <div class="chead"><h2>${esc(c.title)}</h2><p lang-en>${esc(c.en)}</p><p lang-ja>${esc(c.ja)}</p></div>
     <div class="track">${c.items.map(w => { const [img, fit, ib, ip] = w.card; return `
       <a class="card" href="#w-${w.id}" data-id="${w.id}" data-cur="view" style="--fit:${fit};${ib ? '--ib:' + ib + ';' : ''}${ip ? '--ip:' + ip : ''}">
-        <div class="img"><img src="photo/${img}.webp" alt="${esc(w.t)}" loading="lazy"></div><h3>${esc(w.t)}</h3><small>${w.year ? esc(w.year) + ' · ' : ''}${esc(w.type)}</small></a>`; }).join('')}
+        <div class="img"><img src="real/${img}.webp" alt="${esc(w.t)}" loading="lazy"></div><h3>${esc(w.t)}</h3><small>${w.year ? esc(w.year) + ' · ' : ''}${esc(w.type)}</small></a>`; }).join('')}
       <div class="ends">More<br>soon →</div>
     </div>
   </div>
@@ -356,7 +356,7 @@ function renderDetail(w){
     </div>
   </header>
   <div class="dgal">${w.imgs.map(([f, ib, pad], k) => `
-    <figure class="${k === 0 || (AR[f] || 1) >= 1.3 ? 'wide' : ''} ${pad ? 'pad' : ''}" style="--ib:${ib}"><img src="photo/${f}.webp" alt="${esc(w.t)} — ${k + 1}" ${k ? 'loading="lazy"' : ''}></figure>`).join('')}
+    <figure class="${k === 0 || (AR[f] || 1) >= 1.3 ? 'wide' : ''} ${pad ? 'pad' : ''}" style="--ib:${ib}"><img src="real/${f}.webp" alt="${esc(w.t)} — ${k + 1}" ${k ? 'loading="lazy"' : ''}></figure>`).join('')}
   </div>
   <a class="dnextc" href="#w-${nx.id}" data-next="${nx.id}" data-cur="link"><small><span lang-en>Next project</span><span lang-ja>次のプロジェクト</span> →</small><b>${esc(nx.t)}</b></a>`;
   dCur = w;
