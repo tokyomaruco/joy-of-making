@@ -478,8 +478,8 @@ function cluster(cx, cy, s){
 function layout(){
   dpr = Math.min(devicePixelRatio, 2); W = hero.clientWidth; H = hero.clientHeight; cv.width = W*dpr; cv.height = H*dpr;
   const u = Math.min(W, H), mob = W < 700;
-  const lift = 40;
-  shoreY = H - u*(mob ? .07 : .06) - lift;
+  const lift = 40, shoreLift = 80;
+  shoreY = H - u*(mob ? .07 : .06) - shoreLift;
   const shore = [], n = Math.ceil(W / (u*.13)) + 2;
   for (let i = 0; i < n; i++){ const t = i/(n-1); shore.push(C(-u*.06 + t*(W + u*.12), shoreY + Math.sin(t*9.4)*u*.015, u*(.075 + .03*((i*7)%3)))); }
   groups = [shore];
