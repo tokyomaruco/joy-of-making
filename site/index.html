@@ -484,7 +484,7 @@ function layout(){
   for (let i = 0; i < n; i++){ const t = i/(n-1); shore.push(C(-u*.06 + t*(W + u*.12), shoreY + Math.sin(t*9.4)*u*.015, u*(.075 + .03*((i*7)%3)))); }
   groups = [shore];
   /* centre the title block in the open blue sky between the nav and the cloud shore */
-  const tEl = hero.querySelector('.t'); if (tEl) tEl.style.padding = `64px var(--pad) ${Math.round(u*(mob ? .2 : .19) + lift)}px`;
+  const tEl = hero.querySelector('.t'); if (tEl) tEl.style.padding = `${64 + 20}px var(--pad) ${Math.round(u*(mob ? .2 : .19) + lift - 20)}px`;
   /* clouds float in the free sky: nudge each one until it clears the title block */
   const hb = hero.getBoundingClientRect(), box = {l:W, t:H, r:0, b:0};
   if (tEl) for (const el of tEl.children){ const r = el.getBoundingClientRect(); box.l = Math.min(box.l, r.left - hb.left); box.r = Math.max(box.r, r.right - hb.left); box.t = Math.min(box.t, r.top - hb.top); box.b = Math.max(box.b, r.bottom - hb.top); }
