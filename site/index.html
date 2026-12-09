@@ -46,22 +46,29 @@ html[lang=ja] [lang-ja]{display:revert}html[lang=ja] [lang-en]{display:none}
   </nav>
 </header>
 
-<!-- HERO -->
+<!-- HERO: Soft Puffs -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-.hero{position:relative;height:100vh;min-height:560px;overflow:hidden}
-#bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;transition:opacity .8s ease}
-#bg3d.back{z-index:0;opacity:.4}
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#1f3cff}
 section,#chapters{position:relative;z-index:1}
-.hero .t{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);z-index:1;pointer-events:none}
-.hero h1{margin:0;font-size:calc(clamp(56px,13vw,230px)*var(--fs));line-height:.88;font-weight:900;font-stretch:var(--fx);letter-spacing:-.03em}
-.hero h1 span{display:block}
-.hero .sub{margin:clamp(18px,3vh,32px) 0 0;font-family:var(--fd);font-weight:400;font-size:clamp(17px,1.9vw,30px);line-height:1.35;letter-spacing:-.01em;max-width:44ch;text-wrap:balance}
-.hero .meta{position:absolute;left:var(--pad);right:var(--pad);bottom:28px;display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;z-index:3;flex-wrap:wrap;pointer-events:none}
+#puffs{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
+.hero .t{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 var(--pad);z-index:1;pointer-events:none;color:#fff}
+.hero h1{margin:0;font-size:calc(clamp(46px,9.5vw,170px)*var(--fs) / .74);line-height:.9;font-weight:900;letter-spacing:-.02em;transform:skewX(-10deg)}
+.hero h1{animation:rise 1s cubic-bezier(.2,.8,.2,1) .15s both}
+@keyframes rise{from{opacity:0;translate:0 .4em}}
+.hero h1 .hw{display:inline-block;animation:bob 3.2s ease-in-out infinite}
+.hero h1 .hw:nth-child(2n){animation-delay:-1.1s}.hero h1 .hw:nth-child(3n){animation-delay:-2.1s}
+@keyframes bob{50%{transform:translateY(-.06em) rotate(-2deg)}}
+.hero .sub{margin:clamp(18px,3vh,30px) 0 0;font:500 clamp(13px,1.3vw,18px)/1.5 "IBM Plex Mono",monospace;letter-spacing:.02em}
+.hero .meta{position:absolute;left:var(--pad);right:var(--pad);bottom:24px;display:flex;justify-content:space-between;gap:12px;font:500 12px/1.4 "IBM Plex Mono",monospace;color:#fff;mix-blend-mode:difference;z-index:3;flex-wrap:wrap;pointer-events:none}
+#grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;opacity:.14;mix-blend-mode:overlay;z-index:90}
 </style>
 <section class="hero" id="top" data-bg="#1f3cff" data-ink="#ffffff">
-  <div class="t"><h1><span>The Joy</span><span>of Making</span></h1><p class="sub">I follow my curiosity and see what I can make.</p></div>
-  <div class="meta"><span lang-en>UI/UX Designer</span><span lang-ja>UI/UXデザイナー</span><span>Scroll ↓</span></div>
+  <canvas id="puffs"></canvas>
+  <div class="t"><h1><span class="hw">The</span> <span class="hw">Joy</span><br><span class="hw">of</span> <span class="hw">Making</span></h1><p class="sub">I follow my curiosity<br>and see what I can make.</p></div>
+  <div class="meta"><span lang-en>UI/UX Designer</span><span lang-ja>UI/UXデザイナー</span><span lang-en>Poke the puffs · Click to make one · Scroll ↓</span><span lang-ja>雲をつついて・クリックで作る・Scroll ↓</span></div>
 </section>
+<div id="grain"></div>
 
 <!-- MANIFESTO -->
 <style>
@@ -445,7 +452,6 @@ if (window.gsap && window.ScrollTrigger){
     opacity:1, stagger:.05, ease:'none',
     scrollTrigger:{trigger:p, start:'top 80%', end:'bottom 45%', scrub:true}
   }));
-  gsap.from('.hero h1 span', {yPercent:110, opacity:0, duration:1.1, stagger:.12, ease:'expo.out', delay:.2});
   gsap.from('.hero .sub', {y:24, opacity:0, duration:1, ease:'expo.out', delay:.55});
 } else {
   document.querySelectorAll('.w').forEach(w => w.style.opacity = 1);
@@ -453,229 +459,103 @@ if (window.gsap && window.ScrollTrigger){
 }
 </script>
 
-<!-- HERO MODE: Shapes (3D) / Liquid (shader) -->
-<style>
-#liq{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease}
-html[data-hero=liquid] #liq{opacity:1}
-html[data-hero=liquid] #liq.back{opacity:.35}
-html[data-hero=liquid] #bg3d{opacity:0!important;visibility:hidden}
-.hmode{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:6;transition:opacity .4s,translate .4s;display:flex;align-items:center;gap:10px;pointer-events:auto}
-.hmode small{font:600 13px/1 var(--fd);color:var(--ink);opacity:.8}
-.hmode .seg{display:flex;padding:4px;border-radius:26px;background:color-mix(in srgb,var(--ink) 14%,transparent);backdrop-filter:blur(8px)}
-.hmode button{height:40px;padding:0 18px;border:0;border-radius:20px;background:transparent;color:var(--ink);font:700 14px/1 var(--fd);cursor:none;display:flex;align-items:center;gap:8px;transition:background .3s,color .3s}
-.hmode button i{width:14px;height:14px;border-radius:50%;display:block}
-.hmode button[data-m=shapes] i{background:linear-gradient(135deg,#ffbf1f,#ffffff);border-radius:4px}
-.hmode button[data-m=liquid] i{background:radial-gradient(circle at 35% 35%,#ffbf1f 0 45%,#1f3cff 46%)}
-.hmode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.hmode.off{opacity:0;translate:-50% 20px;pointer-events:none}
-.hmode button:focus-visible{outline:3px solid #ffbf1f;outline-offset:2px}
-@media(max-width:700px){.hmode{bottom:64px}.hmode small{display:none}}
-</style>
-<canvas id="liq"></canvas>
 <script>
 {
-const KEY = 'hero', root = document.documentElement;
-let mode = 'shapes'; try { mode = localStorage.getItem(KEY) || 'shapes'; } catch(e){}
-const THEME = {shapes:{bg:'#1f3cff', ink:'#ffffff'}, liquid:{bg:'#ffffff', ink:'#1f3cff'}};
-const hero = document.querySelector('.hero');
-function setMode(m, user){
-  mode = m; root.dataset.hero = m; window.__hero = m;
-  hero.dataset.bg = THEME[m].bg; hero.dataset.ink = THEME[m].ink;
-  document.querySelectorAll('.hmode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m));
-  if (scrollY < innerHeight * .55){
-    if (window.gsap) gsap.to(document.body, {'--bg':THEME[m].bg, '--ink':THEME[m].ink, duration:.6, ease:'power2.out', overwrite:true});
-    else { document.body.style.setProperty('--bg', THEME[m].bg); document.body.style.setProperty('--ink', THEME[m].ink); }
-  }
-  if (user) try { localStorage.setItem(KEY, m); } catch(e){}
-}
-const ui = document.createElement('div'); ui.className = 'hmode'; ui.setAttribute('role', 'group'); ui.setAttribute('aria-label', 'Hero style');
-ui.innerHTML = '<small><span lang-en>Pick your hero</span><span lang-ja>ヒーローを選ぶ</span></small><div class="seg"><button type="button" data-m="shapes" data-cur="link"><i></i>Shapes</button><button type="button" data-m="liquid" data-cur="link"><i></i>Liquid</button></div>';
-document.body.appendChild(ui);
-addEventListener('scroll', () => ui.classList.toggle('off', scrollY > innerHeight * .4 || !!window.__detailOpen), {passive:true});
-ui.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.m !== mode) setMode(b.dataset.m, true); });
-setMode(mode, false);
-
-/* liquid colour shader */
-const cv = document.getElementById('liq'), gl = cv.getContext('webgl', {antialias:false, premultipliedAlpha:false, alpha:true});
-if (gl){
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, MAX = 16;
-  const COLORS = ['#ffbf1f','#ffbf1f','#1f3cff','#ffbf1f','#ffbf1f','#1f3cff','#ffbf1f'];
-  const hex = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16) / 255);
-  const fs = `precision highp float;
-  uniform vec2 uRes; uniform vec3 uB[${MAX}]; uniform vec3 uC[${MAX}]; uniform int uN; uniform float uT;
-  void main(){
-    vec2 uv = gl_FragCoord.xy / uRes.y; float f = 0.; vec3 col = vec3(0.); float ws = 0.;
-    for (int i = 0; i < ${MAX}; i++){ if (i >= uN) break; vec2 d = uv - uB[i].xy; float r = uB[i].z; float v = r*r / (dot(d,d) + 1e-4); f += v; col += uC[i]*v*v; ws += v*v; }
-    col /= max(ws, 1e-4);
-    float edge = smoothstep(.95, 1.05, f);
-    float shade = clamp(1. - .12 / max(f - .6, .12), 0., 1.);
-    vec3 lit = col * (.82 + .25*shade) + vec3(.18) * pow(clamp(f - 1.4, 0., 1.), 2.) * .6;
-    float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233)) + uT) * 43758.5453) * .04;
-    gl_FragColor = vec4(lit - grain, edge);
-  }`;
-  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
-  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}')); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = {res:gl.getUniformLocation(pr, 'uRes'), b:gl.getUniformLocation(pr, 'uB'), c:gl.getUniformLocation(pr, 'uC'), n:gl.getUniformLocation(pr, 'uN'), t:gl.getUniformLocation(pr, 'uT')};
-  let W = 1, H = 1;
-  function size(){ const d = Math.min(devicePixelRatio, 1.5); W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; gl.viewport(0, 0, cv.width, cv.height); }
-  size(); addEventListener('resize', size);
-  const balls = [];
-  function add(x, y, r, col, burst){ balls.push({x, y, r, c:hex(col), vx:burst ? (Math.random()-.5)*.02 : 0, vy:burst ? (Math.random()-.5)*.02 : 0, ph:Math.random()*6, sp:.15 + Math.random()*.25, hx:x, hy:y}); if (balls.length > MAX - 1) balls.splice(0, 1); }
-  const N = innerWidth < 700 ? 6 : 8;
-  for (let i = 0; i < N; i++) add(Math.random()*W/H, Math.random(), .09 + Math.random()*.08, COLORS[i % COLORS.length], false);
-  const m = {x:-9, y:-9, tx:-9, ty:-9, on:false};
-  const inHero = () => scrollY < innerHeight * .55;
-  addEventListener('pointermove', e => { if (!inHero()){ m.on = false; return; } m.tx = e.clientX / H; m.ty = 1 - e.clientY / H; if (!m.on){ m.x = m.tx; m.y = m.ty; m.on = true; } });
-  addEventListener('pointerleave', () => { m.on = false; });
-  let ci = 0;
-  addEventListener('pointerdown', e => {
-    if (mode !== 'liquid' || !inHero() || window.__detailOpen || e.target.closest('a, button, .nav, .detail, .hmode')) return;
-    add(e.clientX / H, 1 - e.clientY / H, .07 + Math.random()*.05, COLORS[(ci++) % COLORS.length], true);
-  });
-  const B = new Float32Array(MAX*3), Cc = new Float32Array(MAX*3), curC = hex('#1f3cff');
-  let back = false;
-  function frame(t){
-    requestAnimationFrame(frame);
-    if (mode !== 'liquid' || window.__detailOpen) return;
-    t /= 1000;
-    const prog = scrollY / innerHeight, nb = prog > .55; if (nb !== back){ back = nb; cv.classList.toggle('back', back); }
-    m.x += (m.tx - m.x) * .12; m.y += (m.ty - m.y) * .12;
-    const drift = prog * .35;
-    balls.forEach((b, i) => {
-      const hx = b.hx + (reduce ? 0 : Math.sin(t*b.sp + b.ph) * .12), hy = b.hy + (reduce ? 0 : Math.cos(t*b.sp*1.3 + b.ph) * .1);
-      b.vx += (hx - b.x) * .002; b.vy += (hy - b.y) * .002;
-      if (m.on){ const dx = b.x - m.x, dy = b.y - m.y, d = Math.hypot(dx, dy); if (d < .25){ const f = (.25 - d) * .006; b.vx += dx/(d||1)*f; b.vy += dy/(d||1)*f; } }
-      b.vx *= .94; b.vy *= .94; b.x += b.vx; b.y += b.vy;
-      const py = ((b.y + drift * (i % 2 ? 1 : .6)) % 1.3 + 1.3) % 1.3 - .15;
-      B.set([b.x, py, b.r], i*3); Cc.set(b.c, i*3);
-    });
-    let n = balls.length;
-    if (m.on && !back){ B.set([m.x, m.y, .05], n*3); Cc.set(curC, n*3); n++; }
-    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform2f(U.res, cv.width, cv.height); gl.uniform3fv(U.b, B); gl.uniform3fv(U.c, Cc); gl.uniform1i(U.n, n); gl.uniform1f(U.t, t % 10);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-  }
-  requestAnimationFrame(frame);
-}
-}
-</script>
-
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {RoundedBoxGeometry as RB} from 'three/addons/geometries/RoundedBoxGeometry.js';
-
-const hero = document.querySelector('.hero');
+/* ---- hero: Soft Puffs (flat blue + white cloud banks, outlined friends, film grain) ---- */
+const hero = document.querySelector('.hero'), cv = document.getElementById('puffs'), x = cv.getContext('2d');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const r = new THREE.WebGLRenderer({antialias:true, alpha:true});
-r.setPixelRatio(Math.min(devicePixelRatio, 2));
-r.setSize(innerWidth, innerHeight);
-r.toneMapping = THREE.ACESFilmicToneMapping;
-r.domElement.id = 'bg3d'; document.body.appendChild(r.domElement);
-const scene = new THREE.Scene();
-scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.06).texture;
-const cam = new THREE.PerspectiveCamera(35, innerWidth/innerHeight, .1, 100);
-cam.position.z = 18;
-scene.add(new THREE.HemisphereLight('#ffffff', '#6a4cff', .9));
-const key = new THREE.DirectionalLight('#fff6ea', 1.3); key.position.set(-4, 6, 8); scene.add(key);
-const rim = new THREE.DirectionalLight('#cfe0ff', .6); rim.position.set(5, -2, -4); scene.add(rim);
-let H = Math.tan(THREE.MathUtils.degToRad(17.5)) * 18, W = H * cam.aspect;
-const world = new THREE.Group(); scene.add(world);
-
-const C = {yellow:'#ffbf1f', pink:'#ffffff', orange:'#ffbf1f', red:'#ffffff', white:'#ffffff', mint:'#ffbf1f', lilac:'#ffffff', ink:'#1f3cff'};
-const MC = {};
-const M = c => MC[c] ||= new THREE.MeshPhysicalMaterial({color:c, roughness:.42, clearcoat:.35, clearcoatRoughness:.35, sheen:.15, sheenRoughness:.6, sheenColor:'#ffffff', envMapIntensity:.55});
-const PI = Math.PI, V = (x,y,z=0) => new THREE.Vector3(x,y,z);
-const mesh = (g, m, x=0, y=0, z=0, rz=0) => { const o = new THREE.Mesh(g, m); o.position.set(x,y,z); o.rotation.z = rz; return o; };
-const grp = (...ch) => { const g = new THREE.Group(); ch.flat().forEach(c => g.add(c)); return g; };
-const puff = (shape, depth=.06, bev=.34) => { const g = new THREE.ExtrudeGeometry(shape, {depth, bevelEnabled:true, bevelThickness:bev, bevelSize:bev*.7, bevelSegments:10, curveSegments:40}); g.center(); g.computeVertexNormals(); return g; };
-function roundPoly(pts, rad){
-  const s = new THREE.Shape(), n = pts.length;
-  for (let i=0;i<n;i++){
-    const p = pts[i], a = pts[(i-1+n)%n], b = pts[(i+1)%n];
-    const da = Math.hypot(a[0]-p[0], a[1]-p[1]), db = Math.hypot(b[0]-p[0], b[1]-p[1]);
-    const ra = Math.min(rad, da/2)/da, rb = Math.min(rad, db/2)/db;
-    const p1 = [p[0]+(a[0]-p[0])*ra, p[1]+(a[1]-p[1])*ra], p2 = [p[0]+(b[0]-p[0])*rb, p[1]+(b[1]-p[1])*rb];
-    i ? s.lineTo(...p1) : s.moveTo(...p1); s.quadraticCurveTo(p[0], p[1], ...p2);
-  }
-  s.closePath(); return s;
+const BLUE = '#1f3cff', WHITE = '#ffffff', YEL = '#ffbf1f';
+let W, H, dpr, banks = [], friends = [], puffs = [];
+const rnd = (a, b) => a + Math.random() * (b - a);
+const bankOf = (pts, r0, r1) => pts.map(([px, py]) => ({x:px, y:py, r:rnd(r0, r1), ph:rnd(0, 6), sp:rnd(.5, 1.1), dent:0}));
+function layout(){
+  dpr = Math.min(devicePixelRatio, 2); W = hero.clientWidth; H = hero.clientHeight; cv.width = W*dpr; cv.height = H*dpr;
+  const u = Math.min(W, H), top = [], bot = [], side = [];
+  for (let i = 0; i <= 7; i++){ const t = i/7; top.push([-u*.1 + t*W*.62, -u*.06 + Math.sin(t*3.1)*u*.07]); }
+  for (let i = 0; i <= 7; i++){ const t = i/7; bot.push([W*.42 + t*W*.68, H + u*.05 - Math.sin(t*2.7 + .4)*u*.09]); }
+  for (let i = 0; i <= 3; i++) side.push([W + u*.02 - Math.sin(i)*u*.05, H*.1 + i*u*.1]);
+  banks = [bankOf(top, u*.12, u*.2), bankOf(bot, u*.12, u*.21), bankOf(side, u*.09, u*.14)];
+  friends = [{x:W*.15, y:H*.74, R:u*.085, ph:0, look:[0,0], blink:1.3, s:1}, {x:W*.84, y:H*.24, R:u*.06, ph:2, look:[0,0], blink:3.1, s:-1}];
 }
-const starPts = (n=5, ro=1, ri=.5) => [...Array(n*2)].map((_, i) => { const a = i*PI/n + PI/2, rr = i%2 ? ri : ro; return [Math.cos(a)*rr, Math.sin(a)*rr]; });
-function heart(){ const s = new THREE.Shape(); s.moveTo(0,.32); s.bezierCurveTo(0,.62,-.42,.92,-.76,.62); s.bezierCurveTo(-1.08,.32,-.92,-.18,0,-.82); s.bezierCurveTo(.92,-.18,1.08,.32,.76,.62); s.bezierCurveTo(.42,.92,0,.62,0,.32); return s; }
-function sparkle(){ const s = new THREE.Shape(), k = .16; s.moveTo(0,1); s.quadraticCurveTo(k,k,1,0); s.quadraticCurveTo(k,-k,0,-1); s.quadraticCurveTo(-k,-k,-1,0); s.quadraticCurveTo(-k,k,0,1); return s; }
-const tube = (pts, rad, col) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, rad, 28), M(col));
-const KIT = [
-  () => grp(mesh(puff(roundPoly(starPts(), .16)), M(C.yellow))),
-  () => grp(mesh(puff(heart(), .08, .4), M(C.pink))),
-  () => grp(tube([...Array(7)].map((_, i) => V(-1.5 + i*.5, i%2 ? .32 : -.32)), .22, C.orange)),
-  () => grp(mesh(new THREE.TorusGeometry(.62,.34,40,80), M(C.white))),
-  () => grp(mesh(new RB(1.7,.62,.62,6,.3), M(C.red)), mesh(new RB(.62,1.7,.62,6,.3), M(C.red))),
-  () => grp([[C.red,.92],[C.yellow,.64],[C.mint,.36]].map(([c, rr]) => mesh(new THREE.TorusGeometry(rr,.14,28,64,PI), M(c), 0, -.3))),
-  () => grp(mesh(puff(sparkle(), .05, .26), M(C.lilac))),
-  () => grp(mesh(new THREE.SphereGeometry(.9,48,32), M(C.yellow)), mesh(new THREE.CapsuleGeometry(.07,.14,8,16), M(C.ink), -.28, .22, .87), mesh(new THREE.CapsuleGeometry(.07,.14,8,16), M(C.ink), .28, .22, .87), mesh(new THREE.TorusGeometry(.28,.055,16,40,PI), M(C.ink), 0, -.06, .84, PI)),
-  () => grp(mesh(new THREE.CapsuleGeometry(.4,.45,16,32).rotateZ(PI/2), M(C.white), -.32), mesh(new THREE.CapsuleGeometry(.4,.45,16,32).rotateZ(PI/2), M(C.pink), .32)),
-  () => grp(mesh(new RB(1.2,1.2,1.2,8,.36), M(C.mint)))
-];
+layout(); addEventListener('resize', layout);
 
-const bodies = [], rnd = (a,b) => a + Math.random()*(b-a);
-let k = 0;
-function make(x, y, burst, delay=0){
-  const g = KIT[k++ % KIT.length](), s = rnd(1.1, 1.55);
-  g.position.set(x, y, rnd(-2, 2));
-  const base = new THREE.Euler(rnd(-.45,.45), rnd(-.55,.55), rnd(-.7,.7));
-  g.rotation.copy(base); g.scale.setScalar(0); world.add(g);
-  bodies.push({g, s, base, grow:-delay, ph:rnd(0,6), drift:rnd(.6,1.6), q:g.position.clone(),
-    home:V(burst ? x + rnd(-2.2,2.2) : x, burst ? y + rnd(-2.2,2.2) : y, g.position.z),
-    v:V(burst ? rnd(-.4,.4) : 0, burst ? rnd(-.4,.4) : 0), rv:V(0,0,0)});
-  if (bodies.length > 40){ const o = bodies.shift(); world.remove(o.g); o.g.traverse(m => m.geometry && m.geometry.dispose()); }
-}
-const N = innerWidth < 700 ? 7 : 11;
-for (let i=0;i<N;i++) make(rnd(-W*.9, W*.9), rnd(-H*.85, H*.85), false, i*.06 + .4);
+/* film grain, site-wide */
+(function(){
+  const g = document.createElement('canvas'), gx = g.getContext('2d'); g.width = g.height = 256;
+  const id = gx.createImageData(256, 256);
+  for (let i = 0; i < id.data.length; i += 4){ const v = Math.random()*255; id.data[i] = id.data[i+1] = id.data[i+2] = v; id.data[i+3] = 255; }
+  gx.putImageData(id, 0, 0);
+  const el = document.getElementById('grain'); el.style.backgroundImage = `url(${g.toDataURL()})`; el.style.backgroundSize = '256px 256px';
+  if (!reduce){ let k = 0; setInterval(() => { k++; el.style.transform = `translate(${(k*37)%50 - 25}px,${(k*53)%50 - 25}px)`; }, 90); }
+})();
 
-const mouse = new THREE.Vector2(9999, 9999);
-const toWorld = e => [(e.clientX/innerWidth*2-1) * W, -(e.clientY/innerHeight*2-1) * H];
-const inHero = () => scrollY < innerHeight * .55;
-addEventListener('pointermove', e => { if (inHero()) mouse.set(...toWorld(e)); else mouse.set(9999, 9999); });
-addEventListener('pointerleave', () => mouse.set(9999, 9999));
-addEventListener('pointerdown', e => {
-  if (!inHero() || window.__detailOpen || window.__hero === 'liquid' || e.target.closest('a, button, .nav, .detail, .hmode')) return;
-  const [x, y] = toWorld(e); for (let i=0;i<3;i++) make(x, y, true, i*.08);
+let mx = -999, my = -999, cmx = -999, cmy = -999;
+const local = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+hero.addEventListener('pointermove', e => { [mx, my] = local(e); if (cmx < -900){ cmx = mx; cmy = my; } });
+hero.addEventListener('pointerleave', () => { mx = my = -999; });
+hero.addEventListener('pointerdown', e => {
+  if (window.__detailOpen || e.target.closest('a, button')) return;
+  const [px, py] = local(e);
+  puffs.push({x:px, y:py, r:0, R:rnd(40, 70), vy:rnd(-.6, -.25), ph:rnd(0, 6), age:0, n:Math.floor(rnd(5, 8))}); if (puffs.length > 24) puffs.shift();
 });
-addEventListener('resize', () => { cam.aspect = innerWidth/innerHeight; cam.updateProjectionMatrix(); r.setSize(innerWidth, innerHeight); W = H * cam.aspect; });
 
-/* after the hero the shapes stay as a soft background layer that loops with the scroll */
-const wrap = (v, L) => ((v + L) % (2*L) + 2*L) % (2*L) - L;
-const tmp = V(0,0), clock = new THREE.Clock(), cv = r.domElement;
-let lastY = scrollY, back = false;
-function tick(){
-  requestAnimationFrame(tick);
-  if (window.__detailOpen && cv.style.visibility !== 'hidden'){ cv.style.visibility = 'hidden'; }
-  if (window.__detailOpen || window.__hero === 'liquid') return;
-  if (cv.style.visibility === 'hidden') cv.style.visibility = '';
-  const t = clock.getElapsedTime(), sy = scrollY, vel = sy - lastY; lastY = sy;
-  const prog = sy / innerHeight, L = H * 1.25;
-  const nb = prog > .55; if (nb !== back){ back = nb; cv.classList.toggle('back', back); }
-  for (const b of bodies){
-    const q = b.q, rot = b.g.rotation;
-    tmp.copy(b.home);
-    if (!reduce){ tmp.y += Math.sin(t*.6 + b.ph)*.35; tmp.x += Math.cos(t*.4 + b.ph)*.2; }
-    b.v.addScaledVector(tmp.sub(q), .018);
-    const off = prog * 5.5 * b.drift, py = wrap(q.y + off, L);
-    const dx = q.x - mouse.x, dy = py - mouse.y, d = Math.hypot(dx, dy), R = 3.4;
-    if (d < R){ const f = (R-d)/R * .55; b.v.x += dx/(d||1)*f; b.v.y += dy/(d||1)*f; b.rv.x -= dy/(d||1)*f*.05; b.rv.y += dx/(d||1)*f*.05; }
-    b.v.multiplyScalar(.88); q.add(b.v);
-    b.g.position.set(q.x, wrap(q.y + off, L), q.z);
-    if (!reduce) b.rv.x += vel * .00012 * b.drift;
-    const sway = reduce ? 0 : Math.sin(t*.8 + b.ph)*.15;
-    b.rv.x += (b.base.x + sway - rot.x)*.01; b.rv.y += (b.base.y - sway - rot.y)*.01; b.rv.z += (b.base.z - rot.z)*.01;
-    b.rv.multiplyScalar(.94); rot.x += b.rv.x; rot.y += b.rv.y; rot.z += b.rv.z;
-    if (b.grow < 1){ b.grow = Math.min(1, b.grow + .05); const g = Math.max(0, b.grow), e = 1 - Math.pow(1-g, 3); b.g.scale.setScalar(b.s * e * (1 + Math.sin(g*PI)*.25)); }
-  }
-  r.render(scene, cam);
+function blob(cx, cy, R, t, lobes, amp){
+  x.beginPath();
+  for (let i = 0; i <= 96; i++){ const a = i/96*Math.PI*2, r = R*(1 + amp*Math.sin(lobes*a + t)*.5 + amp*.35*Math.sin((lobes+3)*a - t*1.3)); const px = cx + Math.cos(a)*r, py = cy + Math.sin(a)*r; i ? x.lineTo(px, py) : x.moveTo(px, py); }
+  x.closePath();
 }
-tick();
+function puff(cx, cy, R, n, t){
+  x.beginPath();
+  for (let i = 0; i < n; i++){ const a = i/n*Math.PI*2 + t*.2, rr = R*.52*(1 + .12*Math.sin(t*2 + i)), ox = cx + Math.cos(a)*R*.5, oy = cy + Math.sin(a)*R*.5; x.moveTo(ox + rr, oy); x.arc(ox, oy, rr, 0, Math.PI*2); }
+  x.moveTo(cx + R*.6, cy); x.arc(cx, cy, R*.6, 0, Math.PI*2);
+}
+function face(f, fy, t){
+  const R = f.R, ex = R*.32, ey = -R*.08, tx = cmx < -900 ? f.x : cmx, ty = cmy < -900 ? fy + 50 : cmy;
+  const dx = tx - f.x, dy = ty - fy, d = Math.hypot(dx, dy) || 1;
+  f.look[0] += (dx/d*R*.055 - f.look[0])*.15; f.look[1] += (dy/d*R*.045 - f.look[1])*.15;
+  const shut = (t + f.blink) % 4.2 < .13;
+  for (const k of [-1, 1]){
+    const cx = f.x + k*ex, cy = fy + ey;
+    if (shut){ x.strokeStyle = WHITE; x.lineWidth = 3; x.beginPath(); x.moveTo(cx - R*.12, cy); x.lineTo(cx + R*.12, cy); x.stroke(); continue; }
+    x.fillStyle = WHITE; x.beginPath(); x.ellipse(cx, cy, R*.15, R*.12, 0, 0, Math.PI*2); x.fill();
+    x.fillStyle = BLUE; x.beginPath(); x.arc(cx + f.look[0], cy + f.look[1], R*.06, 0, Math.PI*2); x.fill();
+  }
+}
+function frame(now){
+  requestAnimationFrame(frame);
+  if (window.__detailOpen || hero.getBoundingClientRect().bottom < 0) return;
+  const t = reduce ? 0 : now/1000;
+  if (mx > -900){ cmx += (mx - cmx)*.15; cmy += (my - cmy)*.15; }
+  x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  x.fillStyle = BLUE; x.fillRect(0, 0, W, H);
+  x.fillStyle = WHITE;
+  for (const bank of banks){
+    x.beginPath();
+    for (const c of bank){
+      const d = Math.hypot(c.x - mx, c.y - my), push = Math.max(0, 1 - d/(c.r*1.6));
+      c.dent += (push*.35 - c.dent)*.12;
+      const r = c.r*(1 + .06*Math.sin(t*c.sp + c.ph))*(1 - c.dent);
+      const ox = (c.x - mx)/(d || 1)*c.dent*30, oy = (c.y - my)/(d || 1)*c.dent*30;
+      x.moveTo(c.x + ox + r, c.y + oy); x.arc(c.x + ox, c.y + oy, r, 0, Math.PI*2);
+    }
+    x.fill();
+  }
+  for (const f of friends){
+    const fy = f.y + Math.sin(t*1.4 + f.ph)*8;
+    blob(f.x, fy, f.R, t*1.2*f.s, 6, .18);
+    x.fillStyle = BLUE; x.fill(); x.strokeStyle = WHITE; x.lineWidth = 3.5; x.stroke();
+    face(f, fy, t);
+  }
+  for (const p of puffs){
+    p.age += 1/60; p.r += (p.R - p.r)*.12; p.y += p.vy; p.x += Math.sin(t + p.ph)*.4;
+    x.globalAlpha = Math.max(0, 1 - Math.max(0, p.age - 3)/1.2);
+    puff(p.x, p.y, p.r, p.n, t + p.ph); x.fillStyle = p.n % 3 ? WHITE : YEL; x.fill();
+    x.globalAlpha = 1;
+  }
+  puffs = puffs.filter(p => p.age < 4.2);
+}
+requestAnimationFrame(frame);
+}
 </script>
+
 </body></html>
