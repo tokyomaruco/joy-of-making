@@ -63,7 +63,7 @@ section,#chapters{position:relative;z-index:1}
 .hero .meta{position:absolute;left:var(--pad);right:var(--pad);bottom:24px;display:flex;justify-content:space-between;gap:12px;font:500 12px/1.4 "IBM Plex Mono",monospace;color:#fff;mix-blend-mode:difference;z-index:3;flex-wrap:wrap;pointer-events:none}
 #friends{position:fixed;inset:0;width:100%;height:100%;z-index:40;pointer-events:none}
 /* film grain lives inside each section, under the gallery images */
-section::after,.detail::after,.pin::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain);background-size:256px 256px;background-position:var(--gx,0) var(--gy,0);z-index:0}
+section::after,.detail::after,.pin::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain);background-size:256px 256px;background-position:var(--gx,0) var(--gy,0);opacity:.16;mix-blend-mode:overlay;z-index:0}
 .detail::after{position:fixed}
 .hero::after{z-index:2}
 .img,.dgal figure,.track{position:relative;z-index:1}
@@ -512,7 +512,7 @@ document.fonts && document.fonts.ready.then(layout);
 (function(){
   const g = document.createElement('canvas'), gx = g.getContext('2d'); g.width = g.height = 256;
   const id = gx.createImageData(256, 256);
-  for (let i = 0; i < id.data.length; i += 4){ const v = Math.random(), c = v > .5 ? 255 : 0; id.data[i] = id.data[i+1] = id.data[i+2] = c; id.data[i+3] = Math.abs(v - .5) * 2 * 24; }
+  for (let i = 0; i < id.data.length; i += 4){ const v = Math.random()*255; id.data[i] = id.data[i+1] = id.data[i+2] = v; id.data[i+3] = 255; }
   gx.putImageData(id, 0, 0);
   const rs = document.documentElement.style; rs.setProperty('--grain', `url(${g.toDataURL()})`);
   if (!reduce){ let k = 0; setInterval(() => { k++; rs.setProperty('--gx', ((k*37)%50 - 25) + 'px'); rs.setProperty('--gy', ((k*53)%50 - 25) + 'px'); }, 90); }
