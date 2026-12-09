@@ -2,6 +2,8 @@
 
 Personal portfolio site (prototype). Visual-first, playful interactions, EN / JA.
 
+**제작 과정과 시행착오:** [docs/PROCESS.md](docs/PROCESS.md)
+
 ## Folders
 
 | Folder | What it is |
@@ -10,9 +12,10 @@ Personal portfolio site (prototype). Visual-first, playful interactions, EN / JA
 | `site/photo/` | Placeholder photo mockups used in the gallery (Unsplash photos with placeholder UI composited in). |
 | `site/img/` | Original work images exported from the old Figma portfolio (kept for reference). |
 | `site/mock/` | Earlier graphic mockups (kept for reference). |
-| `hero-concepts/` | Hero concepts A–I, switchable with the tabs in `hero-concepts/index.html`. |
+| `hero-concepts/` | Hero concepts A–J, switchable with the tabs in `hero-concepts/index.html`. |
 | `assets/models/` | 3D assets (.glb), compressed for the web. |
 | `assets/unsplash/` | Original Unsplash photos used for the mockups (free under the Unsplash License). |
+| `docs/` | Process notes (`PROCESS.md`) and screenshots. |
 | `incoming/` | **Drop new images here** (e.g. images made in ChatGPT). See below. |
 
 ## Adding new images (e.g. from ChatGPT)
