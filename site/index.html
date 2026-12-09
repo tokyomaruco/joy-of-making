@@ -100,7 +100,7 @@ section,#chapters{position:relative;z-index:1}
   .card{scroll-snap-align:start}.ends{display:none}
 }
 </style>
-<section id="works" class="intro" data-bg="#ffbf1f" data-ink="#1f3cff">
+<section id="works" class="intro" data-bg="#1f3cff" data-ink="#ffffff">
   <h2>Works</h2>
   <p lang-en>Selected work across products, services and brands — three rooms, one joy.</p>
   <p lang-ja>プロダクト、サービス、ブランド。3つの部屋で、選りすぐりの作品を。</p>
@@ -111,12 +111,12 @@ section,#chapters{position:relative;z-index:1}
 <style>
 .reel{padding:16vh var(--pad)}
 .reel h2{margin:0 0 28px;font-size:calc(clamp(48px,9vw,150px)*var(--fs));line-height:.9;font-weight:900;font-stretch:var(--fx);letter-spacing:-.03em}
-.screen{position:relative;max-width:1400px;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 20% 10%,#ff4f8e66,transparent 50%),radial-gradient(100% 90% at 90% 90%,#1f3cffaa,transparent 55%),#222;display:grid;place-items:center;cursor:none}
+.screen{position:relative;max-width:1400px;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 20% 10%,#ffffff55,transparent 50%),radial-gradient(100% 90% at 90% 90%,#ffbf1faa,transparent 55%),#1f3cff;display:grid;place-items:center;cursor:none}
 .play{width:clamp(80px,9vw,128px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 20px 60px #0008}
-.play::after{content:"";border-left:28px solid #141414;border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
+.play::after{content:"";border-left:28px solid #1f3cff;border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
 .screen p{position:absolute;left:24px;bottom:20px;margin:0;font-weight:600;font-size:15px;opacity:.85}
 </style>
-<section id="reel" class="reel" data-bg="#141414" data-ink="#ffffff">
+<section id="reel" class="reel" data-bg="#ffbf1f" data-ink="#1f3cff">
   <h2>Reel</h2>
   <div class="screen" data-cur="view">
     <div class="play"></div>
@@ -132,14 +132,14 @@ section,#chapters{position:relative;z-index:1}
 .about .body{font-size:17px;font-weight:500;max-width:60ch}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:40px}
 .facts dt{font-size:13px;font-weight:700;opacity:.6}.facts dd{margin:4px 0 0;font-size:20px;font-weight:800;font-stretch:110%;line-height:1.25}
-.big{font-size:clamp(56px,6vw,96px)!important;line-height:.9!important;color:#ff4f8e}
-.more{display:inline-flex;align-items:center;gap:10px;margin-top:36px;height:56px;padding:0 28px;border-radius:28px;background:#141414;color:#fff;text-decoration:none;font:700 16px/1 var(--fd);cursor:none;transition:transform .3s}
+.big{font-size:clamp(56px,6vw,96px)!important;line-height:.9!important;color:#1f3cff}
+.more{display:inline-flex;align-items:center;gap:10px;margin-top:36px;height:56px;padding:0 28px;border-radius:28px;background:#1f3cff;color:#fff;text-decoration:none;font:700 16px/1 var(--fd);cursor:none;transition:transform .3s}
 .more:hover{transform:translateY(-3px) rotate(-1deg)}
 .clients{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .clients span{border:2px solid currentColor;border-radius:999px;padding:8px 18px;font-weight:700;font-size:15px}
 @media(max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="about" class="about" data-bg="#ffffff" data-ink="#141414">
+<section id="about" class="about" data-bg="#ffffff" data-ink="#1f3cff">
   <div>
     <h2 lang-en>A designer who still gets excited about making.</h2>
     <h2 lang-ja>つくることに、今もワクワクしているデザイナー。</h2>
@@ -220,7 +220,7 @@ section,#chapters{position:relative;z-index:1}
 const AR = new Proxy({}, {get: (_, k) => 1.51});
 /* works — text from the Figma portfolio (JA) with English versions; imgs: [file, panel colour, pad?] */
 const CH = [
-  {id:'uiux', bg:'#ffbf1f', ink:'#1f3cff', tint:'#ffd35c', title:'UI/UX', en:'Products and services people use every day — insurance, health, smart eyewear.', ja:'毎日使われるプロダクトとサービス。保険、ヘルスケア、スマートアイウェア。', items:[
+  {id:'uiux', bg:'#ffbf1f', ink:'#1f3cff', tint:'#ffffff', title:'UI/UX', en:'Products and services people use every day — insurance, health, smart eyewear.', ja:'毎日使われるプロダクトとサービス。保険、ヘルスケア、スマートアイウェア。', items:[
     {id:'oneai', t:'東京海上日動 One-AI', year:'2025', type:'In-house AI chat service', card:['oneai-cover','cover'],
      role:{en:'UI/UX design, components, logo', ja:'UI/UXデザイン・コンポーネント・ロゴ'}, tools:'Figma, Photoshop, Illustrator',
      desc:{en:"Led the overall design for Tokio Marine's in-house AI chat service, from the design components to the logo. Working in agile sprints, I wireframed new features as they arrived, worked closely with the product owner, UX designers and engineers, and folded in what we learned from pre-launch user interviews.",
@@ -252,7 +252,7 @@ const CH = [
            ja:'副業でメディカルノートのアプリ開発に参加。既存アプリのUX改善をサポートしながらUIデザインを行い、デザインシステムの作成も担当しました。'},
      imgs:[['medical-cover','#00000000'],['medical-01','#00000000'],['medical-02','#00000000']]}
   ]},
-  {id:'web', bg:'#ff7a1f', ink:'#ffffff', tint:'#ff9549', title:'Web & Service', en:'Sites and services built for scale — recruiting, games, platforms.', ja:'スケールするWebとサービス。採用、ゲーム、プラットフォーム。', items:[
+  {id:'web', bg:'#ffffff', ink:'#1f3cff', tint:'#ffbf1f', title:'Web & Service', en:'Sites and services built for scale — recruiting, games, platforms.', ja:'スケールするWebとサービス。採用、ゲーム、プラットフォーム。', items:[
     {id:'nhn', t:'NHN Recruit Site', year:'2021–2022', type:'Recruiting site renewal', card:['nhn-cover','cover'],
      role:{en:'Renewal design (SP / PC), photo direction', ja:'リニューアルデザイン（SP / PC）・写真ディレクション'}, tools:'Sketch, Photoshop, Illustrator',
      desc:{en:"Renewed NHN's recruiting site, moving it from a playful orange look to the feel of a tech company. Big photography sets the mood, benefits become animated infographics, and I directed the photo shoots myself, with a concept for each group company briefed to our in-house photographer.",
@@ -279,7 +279,7 @@ const CH = [
            ja:'NHN comicoのライブ配信プロジェクト。クイズに参加するとコインがもらえ、漫画が読める企画のアプリです。comicoの明るいコンセプトを活かし、デザインコンセプトとUI全体を担当しました。'},
      imgs:[['comicolive-cover','#00000000'],['comicolive-01','#00000000'],['comicolive-02','#00000000']]}
   ]},
-  {id:'brand', bg:'#ff4f8e', ink:'#2a2140', tint:'#ff73a6', title:'Brand', en:'Identities, symbols and posters — the joyful side of making.', ja:'ロゴ、シンボル、ポスター。つくる楽しさがいちばん出る場所。', items:[
+  {id:'brand', bg:'#1f3cff', ink:'#ffffff', tint:'#ffbf1f', title:'Brand', en:'Identities, symbols and posters — the joyful side of making.', ja:'ロゴ、シンボル、ポスター。つくる楽しさがいちばん出る場所。', items:[
     {id:'happyfuku', t:'HAPPY FUKU', year:'2021', type:'Campaign identity', card:['happyfuku-cover','cover'],
      role:{en:'Branding, site design (SP / PC), packaging', ja:'全体ブランディング・サイトデザイン・パッケージ'}, tools:'Sketch, Photoshop, Illustrator',
      desc:{en:'A year-end company event called HAPPY FUKU. The red daruma, a charm for a safe and happy home, became the logo: a small wish for good fortune in the middle of the pandemic. I designed everything, from the symbols, bag and box to the dorayaki, the scratch-card characters and the landing page.',
@@ -464,8 +464,8 @@ html[data-hero=liquid] #bg3d{opacity:0!important;visibility:hidden}
 .hmode .seg{display:flex;padding:4px;border-radius:26px;background:color-mix(in srgb,var(--ink) 14%,transparent);backdrop-filter:blur(8px)}
 .hmode button{height:40px;padding:0 18px;border:0;border-radius:20px;background:transparent;color:var(--ink);font:700 14px/1 var(--fd);cursor:none;display:flex;align-items:center;gap:8px;transition:background .3s,color .3s}
 .hmode button i{width:14px;height:14px;border-radius:50%;display:block}
-.hmode button[data-m=shapes] i{background:linear-gradient(135deg,#ffbf1f,#ff4f8e);border-radius:4px}
-.hmode button[data-m=liquid] i{background:radial-gradient(circle at 35% 35%,#ff4f8e,#1f3cff)}
+.hmode button[data-m=shapes] i{background:linear-gradient(135deg,#ffbf1f,#ffffff);border-radius:4px}
+.hmode button[data-m=liquid] i{background:radial-gradient(circle at 35% 35%,#ffbf1f 0 45%,#1f3cff 46%)}
 .hmode button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .hmode.off{opacity:0;translate:-50% 20px;pointer-events:none}
 .hmode button:focus-visible{outline:3px solid #ffbf1f;outline-offset:2px}
@@ -476,7 +476,7 @@ html[data-hero=liquid] #bg3d{opacity:0!important;visibility:hidden}
 {
 const KEY = 'hero', root = document.documentElement;
 let mode = 'shapes'; try { mode = localStorage.getItem(KEY) || 'shapes'; } catch(e){}
-const THEME = {shapes:{bg:'#1f3cff', ink:'#ffffff'}, liquid:{bg:'#f4f1ea', ink:'#141414'}};
+const THEME = {shapes:{bg:'#1f3cff', ink:'#ffffff'}, liquid:{bg:'#ffffff', ink:'#1f3cff'}};
 const hero = document.querySelector('.hero');
 function setMode(m, user){
   mode = m; root.dataset.hero = m; window.__hero = m;
@@ -499,7 +499,7 @@ setMode(mode, false);
 const cv = document.getElementById('liq'), gl = cv.getContext('webgl', {antialias:false, premultipliedAlpha:false, alpha:true});
 if (gl){
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, MAX = 16;
-  const COLORS = ['#1f3cff','#ff4f8e','#ffbf1f','#ff7a1f','#1fd1a0','#a58bff','#ff3b4f'];
+  const COLORS = ['#ffbf1f','#ffbf1f','#1f3cff','#ffbf1f','#ffbf1f','#1f3cff','#ffbf1f'];
   const hex = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16) / 255);
   const fs = `precision highp float;
   uniform vec2 uRes; uniform vec3 uB[${MAX}]; uniform vec3 uC[${MAX}]; uniform int uN; uniform float uT;
@@ -534,7 +534,7 @@ if (gl){
     if (mode !== 'liquid' || !inHero() || window.__detailOpen || e.target.closest('a, button, .nav, .detail, .hmode')) return;
     add(e.clientX / H, 1 - e.clientY / H, .07 + Math.random()*.05, COLORS[(ci++) % COLORS.length], true);
   });
-  const B = new Float32Array(MAX*3), Cc = new Float32Array(MAX*3), curC = hex('#141414');
+  const B = new Float32Array(MAX*3), Cc = new Float32Array(MAX*3), curC = hex('#1f3cff');
   let back = false;
   function frame(t){
     requestAnimationFrame(frame);
@@ -585,7 +585,7 @@ const rim = new THREE.DirectionalLight('#cfe0ff', .6); rim.position.set(5, -2, -
 let H = Math.tan(THREE.MathUtils.degToRad(17.5)) * 18, W = H * cam.aspect;
 const world = new THREE.Group(); scene.add(world);
 
-const C = {yellow:'#ffbf1f', pink:'#ff4f8e', orange:'#ff7a1f', red:'#ff3b4f', white:'#ffffff', mint:'#1fd1a0', lilac:'#a58bff', ink:'#2a2140'};
+const C = {yellow:'#ffbf1f', pink:'#ffffff', orange:'#ffbf1f', red:'#ffffff', white:'#ffffff', mint:'#ffbf1f', lilac:'#ffffff', ink:'#1f3cff'};
 const MC = {};
 const M = c => MC[c] ||= new THREE.MeshPhysicalMaterial({color:c, roughness:.42, clearcoat:.35, clearcoatRoughness:.35, sheen:.15, sheenRoughness:.6, sheenColor:'#ffffff', envMapIntensity:.55});
 const PI = Math.PI, V = (x,y,z=0) => new THREE.Vector3(x,y,z);
