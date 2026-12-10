@@ -119,8 +119,8 @@ section:not(.hero)::after,.pin::after,.detail::after{opacity:var(--go,.035)}
 </style>
 <section id="works" class="intro" data-bg="#1f3cff" data-ink="#ffffff">
   <h2>Works</h2>
-  <p lang-en>Selected work across products, services and brands — three rooms, one joy.</p>
-  <p lang-ja>プロダクト、サービス、ブランド。3つの部屋で、選りすぐりの作品を。</p>
+  <p lang-en>Selected work across products, services, brands and illustration — four rooms, one joy.</p>
+  <p lang-ja>プロダクト、サービス、ブランド、イラスト。4つの部屋で、選りすぐりの作品を。</p>
 </section>
 <div id="chapters"></div>
 
@@ -322,6 +322,24 @@ const CH = [
      desc:{en:'With comico and the global POCKET COMICO launching, I designed a symbol that unifies the app worldwide while keeping its tone, plus a set of SNS emoji.',
            ja:'comicoとグローバル版POCKET COMICOのリリースにあたり、世界中のcomicoアプリのシンボルを統一しつつトンマナを維持するシンボルを制作しました。SNS用の絵文字も担当しました。'},
      imgs:[['comicosym-cover','#00000000'],['comicosym-01','#00000000'],['comicosym-02','#00000000']]}
+  ]},
+  {id:'illust', bg:'#ffffff', ink:'#1f3cff', tint:'#ffbf1f', title:'Illustration', en:'Drawing for fun — rooms, birds and small everyday moments.', ja:'楽しみのための絵。部屋、鳥、日常の小さな瞬間。', items:[
+    {id:'il-box', t:'Box', year:'', type:'Personal illustration', card:['illust-box-cover','cover','','','72% 50%'],
+     role:{en:'Illustration', ja:'イラストレーション'}, tools:'Procreate',
+     desc:{en:'A personal illustration — a quiet moment sitting in a box.', ja:'箱に座るひとときを描いた個人作品です。'},
+     imgs:[['illust-box','#efeeec']]},
+    {id:'il-room', t:'Afternoon Room', year:'', type:'Personal illustration', card:['illust-room-cover','cover'],
+     role:{en:'Illustration', ja:'イラストレーション'}, tools:'Procreate',
+     desc:{en:'A personal illustration — a lazy afternoon on the floor with music and a dog.', ja:'音楽と犬と、床でのんびり過ごす午後を描いた個人作品です。'},
+     imgs:[['illust-room','#ddd857']]},
+    {id:'il-garden', t:'Night Garden', year:'', type:'Personal illustration', card:['illust-garden-cover','cover'],
+     role:{en:'Illustration', ja:'イラストレーション'}, tools:'Procreate',
+     desc:{en:'A personal illustration — meeting a giant red bird in a night garden.', ja:'夜の庭で大きな赤い鳥に出会う、個人作品です。'},
+     imgs:[['illust-garden','#212121']]},
+    {id:'il-vase', t:'Bird & Vase', year:'', type:'Personal illustration', card:['illust-vase-cover','contain','#5198ff'],
+     role:{en:'Illustration', ja:'イラストレーション'}, tools:'Procreate',
+     desc:{en:'A personal illustration — a bird, a vase and flowers in loose, playful lines.', ja:'鳥と花瓶と花を、自由な線で描いた個人作品です。'},
+     imgs:[['illust-vase','#5198ff']]}
   ]}
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
