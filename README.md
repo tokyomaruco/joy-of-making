@@ -2,7 +2,7 @@
 
 Personal portfolio site (prototype). Visual-first, playful interactions, EN / JA.
 
-**제작 과정과 시행착오:** [docs/PROCESS.md](docs/PROCESS.md)
+**제작 과정과 시행착오:** [docs/PROCESS.md](docs/PROCESS.md) · **작품 이미지 제작 가이드:** [docs/IMAGE-PROMPTS.md](docs/IMAGE-PROMPTS.md)
 
 ## Folders
 
