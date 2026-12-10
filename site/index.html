@@ -103,7 +103,7 @@ section:not(.hero)::after,.pin::after,.detail::after{opacity:var(--go,.035)}
 .card{width:clamp(280px,36vw,560px);flex:none;text-decoration:none;cursor:none}
 .img{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:var(--tint);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .img{background:var(--ib,var(--tint))}
-.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:var(--fit,cover);padding:var(--ip,0);display:block;transition:scale .7s cubic-bezier(.2,.8,.2,1)}
+.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:var(--fit,cover);object-position:var(--op,50% 50%);padding:var(--ip,0);display:block;transition:scale .7s cubic-bezier(.2,.8,.2,1)}
 .card:hover .img{transform:translateY(-8px) rotate(-1deg)}.card:hover .img img{scale:1.05}
 .card h3{margin:16px 0 4px;font-size:clamp(22px,2vw,30px);line-height:1.15;font-weight:800}
 .card small{font-size:14px;font-weight:500;opacity:.8}
@@ -302,7 +302,7 @@ const CH = [
      desc:{en:'A year-end company event called HAPPY FUKU. The red daruma, a charm for a safe and happy home, became the logo: a small wish for good fortune in the middle of the pandemic. I designed everything, from the symbols, bag and box to the dorayaki, the scratch-card characters and the landing page.',
            ja:'年末の社内イベント「HAPPY福」。年末年始の雰囲気を和風のイメージで表現しました。赤いだるまには家内安全の意味があり、コロナ禍の中で皆さんに福を届けたい気持ちを込めてロゴに。シンボルから箱、どら焼き、スクラッチカードのキャラクター、LPまで全体を担当しました。'},
      imgs:[['happyfuku-cover','#00000000'],['happyfuku-01','#00000000'],['happyfuku-02','#00000000'],['happyfuku-03','#00000000']]},
-    {id:'wefamily', t:'ウィ!ファミリー', year:'2019', type:'Event identity + characters', card:['wefamily-cover','cover'],
+    {id:'wefamily', t:'ウィ!ファミリー', year:'2019', type:'Event identity + characters', card:['wefamily-cover','cover','','','85% 50%'],
      role:{en:'Branding and design', ja:'全体ブランディング＆デザイン'}, tools:'Photoshop, Illustrator',
      desc:{en:"NHN's once-a-year family day, themed 'time travel'. Everything got a Showa-era twist: the logo, the characters and a whole shelf of retro signs and snack-style goods.",
            ja:'年に一度のNHN社内ファミリーイベント。「タイムトラベル」をコンセプトに、昭和の雰囲気でキャラクターやロゴ、看板やお菓子風のグッズまで制作しました。'},
@@ -329,8 +329,8 @@ document.getElementById('chapters').innerHTML = CH.map(c => `
 <section class="chap" id="${c.id}" data-bg="${c.bg}" data-ink="${c.ink}" style="--tint:${c.tint}">
   <div class="pin">
     <div class="chead"><h2>${esc(c.title)}</h2><p lang-en>${esc(c.en)}</p><p lang-ja>${esc(c.ja)}</p></div>
-    <div class="track">${c.items.map(w => { const [img, fit, ib, ip] = w.card; return `
-      <a class="card" href="#w-${w.id}" data-id="${w.id}" data-cur="view" style="--fit:${fit};${ib ? '--ib:' + ib + ';' : ''}${ip ? '--ip:' + ip : ''}">
+    <div class="track">${c.items.map(w => { const [img, fit, ib, ip, op] = w.card; return `
+      <a class="card" href="#w-${w.id}" data-id="${w.id}" data-cur="view" style="--fit:${fit};${ib ? '--ib:' + ib + ';' : ''}${ip ? '--ip:' + ip + ';' : ''}${op ? '--op:' + op : ''}">
         <div class="img"><img src="real/${img}.webp" alt="${esc(w.t)}" loading="lazy"></div><h3>${esc(w.t)}</h3><small>${w.year ? esc(w.year) + ' · ' : ''}${esc(w.type)}</small></a>`; }).join('')}
       <div class="ends">More<br>soon →</div>
     </div>

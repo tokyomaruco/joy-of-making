@@ -163,3 +163,10 @@ J를 메인에 적용한 뒤 짧은 피드백을 여러 번 반복하며 맞췄�
 - [ ] AI 영상 제작 → Reel 섹션에 넣기
 - [ ] Next.js 프로젝트로 이전, 성능 최적화, 모바일 다듬기
 - [ ] Vercel 배포, 도메인 연결
+
+## 커버 이미지: ChatGPT 씬 + 실제 작업 합성 (12/10)
+- 목표: oneinc.jp/about 수준의 아트디렉션된 커버.
+- ChatGPT에 화면이 비어있는 씬 16장(2400×1500)을 생성시켜 `incoming/`에 자동 푸시 → `tools/composite-scenes.py`로 Figma 실제 작업을 원근 변환 합성.
+- 방법: HSV(V>225,S<28)로 빈 화면 검출 → convex hull 4점 → perspective warp → 마스크 알파 합성(종이는 multiply).
+- 시행착오: aibo 크롭 어긋남(소스 교체), LAST MTG 스크린 마스크가 연단과 붙음(수동 4점+검정 패딩), 포스터 씬은 자동 검출 불가 + 원본이 기울어진 사진이라 기존 목업 유지.
+- 이전 목업 커버는 `real/<id>-mock.webp`로 보존.
